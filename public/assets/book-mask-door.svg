@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1920" height="1000" viewBox="0 0 1920 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect id="Atmospheric fade" width="1920" height="1000" fill="url(#paint0_linear_0_30)"/>
+<defs>
+<linearGradient id="paint0_linear_0_30" x1="960" y1="0" x2="960" y2="1000" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.01" stop-color="white" stop-opacity="0"/>
+<stop offset="0.054" stop-color="white" stop-opacity="0.2256"/>
+<stop offset="0.115" stop-color="white" stop-opacity="0.8844"/>
+<stop offset="0.172" stop-color="white" stop-opacity="0.9964"/>
+<stop offset="0.217" stop-color="white"/>
+<stop offset="0.809" stop-color="white"/>
+<stop offset="0.864" stop-color="white" stop-opacity="0.99"/>
+<stop offset="0.914" stop-color="white" stop-opacity="0.8151"/>
+<stop offset="0.968" stop-color="white" stop-opacity="0.1164"/>
+<stop offset="0.994" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

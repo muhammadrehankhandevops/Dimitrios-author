@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="656" height="92" viewBox="0 0 656 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cast shadow on granite" filter="url(#filter0_f_0_42)">
+<ellipse cx="328" cy="46" rx="309" ry="27" fill="#01030B" fill-opacity="0.87"/>
+</g>
+<defs>
+<filter id="filter0_f_0_42" x="0" y="0" width="656" height="92" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="9.5" result="effect1_foregroundBlur_0_42"/>
+</filter>
+</defs>
+</svg>

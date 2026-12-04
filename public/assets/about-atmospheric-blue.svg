@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1812" height="226" viewBox="0 0 1812 226" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Portico &#226;&#128;&#162; soft atmospheric blue" filter="url(#filter0_f_0_35)">
+<ellipse cx="906" cy="113" rx="831" ry="38" fill="#092B4B" fill-opacity="0.15"/>
+</g>
+<defs>
+<filter id="filter0_f_0_35" x="0" y="0" width="1812" height="226" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="37.5" result="effect1_foregroundBlur_0_35"/>
+</filter>
+</defs>
+</svg>

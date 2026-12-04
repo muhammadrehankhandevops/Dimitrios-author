@@ -58,13 +58,14 @@ export function Eyebrow({
   );
 }
 
-/** Two-line Bebas Neue heading: white line + blue line. */
+/** Bebas Neue heading: white part + blue part, stacked (default) or inline. */
 export function Heading({
   as: Tag = "h2",
   white,
   blue,
   size,
   leading,
+  inline = false,
   className = "",
 }: {
   as?: "h1" | "h2";
@@ -74,13 +75,16 @@ export function Heading({
   size: number;
   /** Desktop line height in px. */
   leading: number;
+  inline?: boolean;
   className?: string;
 }) {
   const style = { "--size": `${size}px`, "--lead": `${leading}px` } as CSSProperties;
+  const part = inline ? "" : "block";
   return (
     <Tag className={`display-heading ${className}`} style={style}>
-      <span className="display display-white block">{white}</span>
-      <span className="display display-blue block">{blue}</span>
+      <span className={`display display-white ${part}`}>{white}</span>
+      {inline ? " " : null}
+      <span className={`display display-blue ${part}`}>{blue}</span>
     </Tag>
   );
 }
@@ -134,6 +138,7 @@ export function ThemeIcon({ icon }: { icon: string }) {
 /** Hardcover book render with its glow and shadows. */
 export function BookCover({
   cover,
+  base,
   glow,
   cast,
   contact,
@@ -142,6 +147,8 @@ export function BookCover({
   preload = false,
 }: {
   cover: { src: string; alt: string };
+  /** Optional layer beneath the cover artwork (cloth spine, page edges). */
+  base?: string;
   glow: ShadeProps;
   cast: ShadeProps;
   contact: ShadeProps;
@@ -157,6 +164,16 @@ export function BookCover({
       <Shade {...glow} />
       <Shade {...cast} />
       <Shade {...contact} />
+      {base && (
+        <Image
+          src={base}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 30vw, 300px"
+          preload={preload}
+          className="object-cover"
+        />
+      )}
       <Image
         src={cover.src}
         alt={cover.alt}

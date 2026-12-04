@@ -1,14 +1,18 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1920" height="1201" viewBox="0 0 1920 1201" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect id="Soft transition &#226;&#128;&#162; opacity mask" width="1920" height="1201" fill="url(#paint0_linear_0_30)"/>
+<rect id="Soft transition &#226;&#128;&#162; opacity mask" width="1920" height="1201" fill="url(#paint0_linear_0_46)"/>
 <defs>
-<linearGradient id="paint0_linear_0_30" x1="960" y1="0" x2="960" y2="1201" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_0_46" x1="960" y1="0" x2="960" y2="1201" gradientUnits="userSpaceOnUse">
 <stop stop-color="white" stop-opacity="0"/>
-<stop offset="0.066" stop-color="white" stop-opacity="0.12"/>
-<stop offset="0.143" stop-color="white" stop-opacity="0.66"/>
-<stop offset="0.22" stop-color="white"/>
-<stop offset="0.81" stop-color="white"/>
-<stop offset="0.8765" stop-color="white" stop-opacity="0.76"/>
-<stop offset="0.9468" stop-color="white" stop-opacity="0.13"/>
+<stop offset="0.0799334" stop-color="white" stop-opacity="0"/>
+<stop offset="0.117402" stop-color="white" stop-opacity="0.045"/>
+<stop offset="0.167361" stop-color="white" stop-opacity="0.24"/>
+<stop offset="0.22398" stop-color="white" stop-opacity="0.71"/>
+<stop offset="0.28393" stop-color="white"/>
+<stop offset="0.762698" stop-color="white"/>
+<stop offset="0.79184" stop-color="white" stop-opacity="0.83"/>
+<stop offset="0.831807" stop-color="white" stop-opacity="0.42"/>
+<stop offset="0.879267" stop-color="white" stop-opacity="0.08"/>
+<stop offset="0.90841" stop-color="white" stop-opacity="0"/>
 <stop offset="1" stop-color="white" stop-opacity="0"/>
 </linearGradient>
 </defs>

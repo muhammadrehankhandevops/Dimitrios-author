@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import ConnectSection from "@/components/ConnectSection";
 import Landscape, {
   Backdrop,
+  SharedHorizon,
   type Fade,
   type Scene,
 } from "@/components/Landscape";
@@ -29,19 +30,26 @@ const cutout = { size: "1922px 1203px", position: "-1px -1px" };
 
 const scenes: Scene[] = [
   {
-    top: -196,
+    top: 0,
+    height: 1005,
     photo: "about-bg-portico.png",
     mask: "about-mask-surround-1.svg",
-    inner: { mask: "about-mask-portico.svg", ...cutout },
+    inner: {
+      mask: "about-mask-portico.svg",
+      size: "1922px 1007px",
+      position: "-1px -1px",
+    },
+    crop: { left: 0, top: "-19.5%", width: "100.01%", height: "119.5%" },
     ledge: {
       mask: "about-mask-parapet.svg",
-      position: "760.801px 847.906px",
+      position: "760.801px 651.906px",
       size: "1159.199px 353.094px",
     },
+    preload: true,
   },
-  { top: 842, photo: "about-bg-lantern.png", mask: "about-mask-lantern.svg" },
+  { top: 910, photo: "about-bg-lantern.png", mask: "about-mask-lantern.svg" },
   {
-    top: 1786,
+    top: 1923,
     photo: "about-bg-notebook.png",
     mask: "about-mask-surround-2.svg",
     inner: { mask: "about-mask-notebook.svg", ...cutout },
@@ -51,9 +59,9 @@ const scenes: Scene[] = [
       size: "902.4px 360.3px",
     },
   },
-  { top: 2730, photo: "about-bg-olive.png", mask: "about-mask-olive.svg" },
+  { top: 2950, photo: "about-bg-olive.png", mask: "about-mask-olive.svg" },
   {
-    top: 3735,
+    top: 3999,
     photo: "about-bg-terrace.png",
     mask: "about-mask-surround-3.svg",
     inner: { mask: "about-mask-terrace.svg", ...cutout },
@@ -63,7 +71,6 @@ const scenes: Scene[] = [
       size: "1444.801px 566.872px",
     },
   },
-  { top: 4600, photo: "about-bg-coast.png", mask: "about-mask-coast.svg" },
 ];
 
 const night = (a: number) => `rgba(3,20,38,${a})`;
@@ -75,47 +82,51 @@ const fades: Fade[] = [
     height: 260,
     gradient: `linear-gradient(180deg, ${night(0.87)} 0%, ${night(0.68)} 45%, ${night(0)} 100%)`,
   },
-  // Dusk between portico and passage
+  // Night air • portico to passage
   {
-    top: 800,
-    height: 331,
-    gradient: `linear-gradient(180deg, ${night(0)} 0%, ${night(0.87)} 45%, ${night(0.78)} 63%, ${night(0)} 100%)`,
+    top: 811,
+    height: 381,
+    blur: 58.2,
+    gradient:
+      "linear-gradient(180deg, rgba(1,31,67,0.09) 0%, rgba(1,31,67,0.055) 9%, rgba(1,31,67,0.36) 22%, rgba(1,31,67,0.58) 34%, rgba(1,31,67,0.14) 45%, rgb(1,31,67) 47%, rgba(3,20,38,0.82) 55%, rgba(3,20,38,0.91) 63%, rgba(3,20,38,0.51) 76%, rgba(3,20,38,0.11) 90%, rgba(3,20,38,0) 100%)",
   },
-  // Passage into lamplight
+  // Night air • passage to study
   {
-    top: 1797,
-    height: 292,
-    gradient: `linear-gradient(180deg, ${night(0)} 0%, ${night(0.68)} 54%, ${night(0)} 100%)`,
+    top: 1820,
+    height: 440,
+    gradient: `linear-gradient(180deg, ${night(0)} 0%, ${night(0.13)} 15%, ${night(0.5)} 31%, ${night(0.83)} 44%, ${night(0.88)} 51%, ${night(0.69)} 61%, ${night(0.28)} 75%, ${night(0.055)} 89%, ${night(0)} 100%)`,
+  },
+  // Night air • desk to distant headlands
+  {
+    top: 2977,
+    height: 314,
+    gradient: `linear-gradient(180deg, ${night(0)} 0%, ${night(0.4)} 23%, ${night(0.84)} 42%, ${night(0.87)} 57%, ${night(0.36)} 76%, ${night(0)} 100%)`,
   },
   // Deep blue over the bay
   {
-    top: 2790,
+    top: 3010,
     height: 1100,
     gradient: `linear-gradient(180deg, ${night(0)} 0%, ${night(0.61)} 21%, ${night(0.55)} 60%, ${night(0.36)} 86%, ${night(0)} 100%)`,
   },
-  // Blue dusk between values and terrace
+  // Night air • headlands to terrace
   {
-    top: 3570,
-    height: 417,
-    gradient: `linear-gradient(180deg, ${night(0)} 0%, ${night(0.61)} 48%, ${night(0.5)} 68%, ${night(0)} 100%)`,
+    top: 3900,
+    height: 369,
+    blur: 75,
+    gradient:
+      "linear-gradient(180deg, rgba(19,48,82,0) 0%, rgba(19,48,82,0.16) 16%, rgba(13,39,69,0.8) 34%, rgba(3,20,38,0.88) 48%, rgba(3,20,38,0.84) 57%, rgba(3,20,38,0.43) 71%, rgba(3,20,38,0.1) 87%, rgba(3,20,38,0) 100%)",
   },
-  // Terrace into open water
+  // Night air • terrace to mountain horizon
   {
-    top: 4680,
-    height: 284,
-    gradient: `linear-gradient(180deg, ${night(0)} 0%, ${night(0.81)} 50%, ${night(0)} 100%)`,
-  },
-  // Coastal light fading beneath the footer
-  {
-    top: 5060,
-    height: 700,
-    gradient: `linear-gradient(180deg, ${night(0)} 0%, ${night(0.17)} 34%, ${night(0.58)} 52%, ${night(0.92)} 75%, #031426 100%)`,
+    top: 4934,
+    height: 293,
+    gradient:
+      "linear-gradient(180deg, rgba(3,20,38,0) 0%, rgba(3,20,38,0.18) 18%, rgba(3,24,47,0.81) 40%, rgba(2,24,57,0.55) 54%, rgba(2,24,57,0.7) 68%, rgba(2,24,57,0.12) 86%, rgba(2,24,57,0) 100%)",
   },
 ];
 
 const values = [
   {
-    number: "01",
     title: "Kindness",
     icon: "icon-heart.svg",
     lines: [
@@ -125,7 +136,6 @@ const values = [
     ],
   },
   {
-    number: "02",
     title: "Truth & Fairness",
     icon: "icon-scales.svg",
     lines: [
@@ -135,7 +145,6 @@ const values = [
     ],
   },
   {
-    number: "03",
     title: "Friendship",
     icon: "icon-users.svg",
     lines: [
@@ -145,7 +154,6 @@ const values = [
     ],
   },
   {
-    number: "04",
     title: "Perseverance",
     icon: "icon-mountain.svg",
     lines: [
@@ -234,18 +242,30 @@ function FramedPhotograph() {
   );
 }
 
+const atmosphericBlue = {
+  src: "/assets/about-atmospheric-blue.svg",
+  inset: "-98.68% -4.51%",
+};
+
 export default function About() {
   return (
-    <main className="canvas" style={{ "--canvas-h": "5949px" } as CSSProperties}>
-      <Landscape scenes={scenes} fades={fades} />
+    <main className="canvas" style={{ "--canvas-h": "6331px" } as CSSProperties}>
+      <Landscape scenes={scenes} fades={fades}>
+        {/* Soft atmospheric blue between the scenes */}
+        <Shade {...atmosphericBlue} className="left-[129px] top-[963px] h-[76px] w-[1662px]" />
+        <Shade {...atmosphericBlue} className="left-[129px] top-[1988px] h-[76px] w-[1662px]" />
+        <Shade {...atmosphericBlue} className="left-[129px] top-[3080px] h-[76px] w-[1662px]" />
+        <Shade {...atmosphericBlue} className="left-[129px] top-[4036px] h-[76px] w-[1662px]" />
+        <SharedHorizon top={5002} />
+      </Landscape>
 
       {/* 01 — About the author */}
-      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-0 xl:h-[1030px] xl:w-[1920px] xl:overflow-visible">
+      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-0 xl:h-[1098px] xl:w-[1920px] xl:overflow-visible">
         <Backdrop src="about-bg-portico.png" position="80% 50%" eager />
         <Shade
-          src="/assets/about-shade-intro.svg"
-          className="left-[-226px] top-[84px] h-[713px] w-[1330px]"
-          inset="-20.2% -10.83%"
+          src="/assets/about-hero-light.svg"
+          className="left-0 top-0 h-[1030px] w-[1920px]"
+          inset="0"
         />
         <SiteHeader current="About" />
 
@@ -272,7 +292,7 @@ export default function About() {
               kindness and human connection.
             </p>
             <PrimaryButton
-              href="/#the-book"
+              href="/the-book"
               className="mt-2 xl:absolute xl:left-[192px] xl:top-[719px] xl:mt-0 xl:w-[253px] xl:px-[24px]"
             >
               DISCOVER HIS BOOK
@@ -285,12 +305,12 @@ export default function About() {
       </section>
 
       {/* 02 — A life shaped by experience */}
-      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-[1030px] xl:h-[940px] xl:w-[1920px] xl:overflow-visible">
+      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-[1098px] xl:h-[1009px] xl:w-[1920px] xl:overflow-visible">
         <Backdrop src="about-bg-lantern.png" position="20% 50%" />
         <Shade
           src="/assets/about-blue-reflected.svg"
-          className="left-[897px] top-[16px] h-[942px] w-[1280px]"
-          inset="-15.71% -11.56%"
+          className="left-[815px] top-[-76px] h-[1034px] w-[1542px]"
+          inset="-14.31% -9.6%"
         />
         <div className="relative flex flex-col items-start gap-5 px-6 py-20 sm:px-10 md:ml-auto md:max-w-[760px] md:px-16 md:py-28 xl:contents">
           <Eyebrow className="xl:absolute xl:left-[1000px] xl:top-[122px]">
@@ -324,7 +344,7 @@ export default function About() {
       </section>
 
       {/* 03 — Writing with purpose */}
-      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-[1970px] xl:h-[970px] xl:w-[1920px] xl:overflow-visible">
+      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-[2107px] xl:h-[1053px] xl:w-[1920px] xl:overflow-visible">
         <Backdrop src="about-bg-notebook.png" position="60% 60%" />
         <Shade
           src="/assets/about-shade-writing.svg"
@@ -360,7 +380,7 @@ export default function About() {
       </section>
 
       {/* 04 — Values behind the writing */}
-      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-[2940px] xl:h-[970px] xl:w-[1920px] xl:overflow-visible">
+      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-[3160px] xl:h-[1014px] xl:w-[1920px] xl:overflow-visible">
         <Backdrop src="about-bg-olive.png" />
         <div className="relative flex flex-col items-center gap-5 px-6 py-20 text-center sm:px-10 md:px-16 xl:contents">
           <Eyebrow lines className="xl:absolute xl:inset-x-0 xl:top-[86px]">
@@ -373,17 +393,14 @@ export default function About() {
             leading={89}
             className="xl:absolute xl:inset-x-0 xl:top-[144px] xl:text-center"
           />
-          <ol className="mt-8 grid w-full max-w-[760px] grid-cols-1 gap-10 sm:grid-cols-2 xl:absolute xl:left-[192px] xl:top-[398px] xl:mt-0 xl:flex xl:w-auto xl:max-w-none xl:gap-0">
+          <ul className="mt-8 grid w-full max-w-[760px] grid-cols-1 gap-10 sm:grid-cols-2 xl:absolute xl:left-[192px] xl:top-[398px] xl:mt-0 xl:flex xl:w-auto xl:max-w-none xl:gap-0">
             {values.map((value) => (
               <li
                 key={value.title}
                 className="relative flex flex-col items-center xl:block xl:h-[340px] xl:w-[384px]"
               >
                 <ThemeIcon icon={value.icon} />
-                <p className="mt-4 font-sans text-[13px] font-extrabold leading-[21px] tracking-[2.7px] text-sky xl:absolute xl:inset-x-0 xl:top-[143px] xl:mt-0 xl:text-[14px]">
-                  {value.number}
-                </p>
-                <h3 className="mt-1 font-sans text-[24px] font-bold leading-[32px] text-snow xl:absolute xl:inset-x-0 xl:top-[175px] xl:mt-0 xl:text-[29px] xl:leading-[40px]">
+                <h3 className="mt-4 font-sans text-[24px] font-bold leading-[32px] text-snow xl:absolute xl:inset-x-0 xl:top-[175px] xl:mt-0 xl:text-[29px] xl:leading-[40px]">
                   {value.title}
                 </h3>
                 <p className="body-copy mt-2 max-w-[338px] xl:absolute xl:left-[23px] xl:top-[225px] xl:mt-0 xl:w-[338px] xl:max-w-none xl:whitespace-nowrap xl:text-[21px] xl:leading-[32px]">
@@ -395,12 +412,12 @@ export default function About() {
                 </p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
       {/* 05 — Discover his book */}
-      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-[3910px] xl:h-[870px] xl:w-[1920px] xl:overflow-visible">
+      <section className="relative overflow-hidden xl:absolute xl:left-0 xl:top-[4174px] xl:h-[1010px] xl:w-[1920px] xl:overflow-visible">
         <Backdrop src="about-bg-terrace.png" position="40% 60%" />
         <Shade
           src="/assets/about-shade-arch.svg"
@@ -409,8 +426,8 @@ export default function About() {
         />
         <Shade
           src="/assets/about-soft-blue-terrace.svg"
-          className="left-[893px] top-[20px] h-[810px] w-[1223px]"
-          inset="-16.79% -11.12%"
+          className="left-[893px] top-[20px] h-[957px] w-[1223px]"
+          inset="-14.21% -11.12%"
         />
         <div className="relative grid gap-12 px-6 py-20 sm:px-10 md:grid-cols-[auto_1fr] md:items-center md:gap-16 md:px-16 xl:contents">
           <BookCover
@@ -460,7 +477,7 @@ export default function About() {
               concern for others.
             </p>
             <PrimaryButton
-              href="/#the-book"
+              href="/the-book"
               arrow="arrow-dark-2.svg"
               className="mt-2 xl:absolute xl:left-[1000px] xl:top-[637px] xl:mt-0 xl:w-[253px] xl:px-[27px]"
             >
@@ -471,24 +488,9 @@ export default function About() {
       </section>
 
       {/* 06 — Let’s connect */}
-      <ConnectSection
-        top={4780}
-        height={580}
-        backdrop={{ src: "about-bg-coast.png" }}
-        shade={{
-          src: "/assets/about-shade-invitation.svg",
-          className: "left-[249px] top-[-32px] h-[536px] w-[1409px]",
-          inset: "-20.9% -7.95%",
-        }}
-        white="MEANINGFUL CONNECTIONS"
-        blue="BEGIN WITH A CONVERSATION."
-        lines={[
-          "Have a question about the author, a thought to share,",
-          "or a reflection inspired by his writing?",
-        ]}
-      />
+      <ConnectSection top={5184} />
 
-      <SiteFooter top={5360} />
+      <SiteFooter top={5742} />
     </main>
   );
 }

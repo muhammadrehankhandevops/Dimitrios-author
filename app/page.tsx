@@ -138,7 +138,7 @@ export default function Home() {
             </p>
             <div className="mt-2 flex flex-wrap gap-3 xl:contents">
               <PrimaryButton
-                href="#the-book"
+                href="/the-book"
                 className="xl:absolute xl:left-[192px] xl:top-[698px] xl:w-[253px] xl:px-[27px]"
               >
                 EXPLORE THE BOOK
@@ -377,7 +377,7 @@ export default function Home() {
               kindness in modern life.
             </p>
             <PrimaryButton
-              href="#contact"
+              href="/the-book"
               arrow="arrow-dark-2.svg"
               className="mt-2 xl:absolute xl:left-[1000px] xl:top-[625px] xl:mt-0 xl:w-[253px] xl:px-[27px]"
             >
@@ -388,23 +388,7 @@ export default function Home() {
       </section>
 
       {/* 07 — Let’s connect */}
-      <ConnectSection
-        id="contact"
-        top={5840}
-        height={587}
-        backdrop={{ src: "bg-last-light.png" }}
-        shade={{
-          src: "/assets/twilight-invitation.svg",
-          className: "left-[273px] top-[-24px] h-[517px] w-[1374px]",
-          inset: "-21.66% -8.15%",
-        }}
-        white="EVERY GREAT CONVERSATION"
-        blue="BEGINS WITH A QUESTION."
-        lines={[
-          "Have a thought about the book, a question for the author,",
-          "or something you’d like to share?",
-        ]}
-      />
+      <ConnectSection id="contact" top={5840} />
 
       <SiteFooter top={6398} />
     </main>

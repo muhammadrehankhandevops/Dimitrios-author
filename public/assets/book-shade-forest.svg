@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1944.63" height="1293.42" viewBox="0 0 1944.63 1293.42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Blue in the forest shadows" filter="url(#filter0_f_0_38)">
+<path d="M1811.63 638.534C1811.63 917.438 1428.63 1238.03 882.134 1143.53C368.786 1143.53 150.635 1218.53 166.134 638.534C21.1354 96.534 368.786 133.534 882.134 133.534C1395.48 133.534 1811.63 359.63 1811.63 638.534Z" fill="#05203A" fill-opacity="0.63"/>
+</g>
+<defs>
+<filter id="filter0_f_0_38" x="1.14463e-08" y="2.56904e-08" width="1944.63" height="1293.42" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="66.5" result="effect1_foregroundBlur_0_38"/>
+</filter>
+</defs>
+</svg>

@@ -45,7 +45,7 @@ export default function SiteFooter({ top }: { top: number }) {
             Stay Connected
           </h3>
           <Link
-            href="/#contact"
+            href="/contact"
             className="link mt-[20px] flex items-center gap-[15px] font-sans text-[18px] font-medium leading-[32px] text-mist xl:mt-[34px] xl:text-[20px]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
