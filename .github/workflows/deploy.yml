@@ -1,0 +1,93 @@
+
+name: Dimitrios CI/CD Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dimitrios-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Dimitrios Website
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy Application
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          ssh -i ~/.ssh/deploy_key \
+            -p "$SSH_PORT" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            -o ServerAliveInterval=30 \
+            -o ServerAliveCountMax=3 \
+            "$SSH_USER@$SSH_HOST" \
+            'sudo -n /usr/local/sbin/deploy-dimitrios'
+
+      - name: Slack Deployment Notification
+        if: always()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          JOB_STATUS: ${{ job.status }}
+          ACTOR: ${{ github.actor }}
+          COMMIT: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$JOB_STATUS" = "success" ]; then
+            MESSAGE=":white_check_mark: Deployment Successful"
+          else
+            MESSAGE=":x: Deployment Failed"
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg status "$MESSAGE" \
+            --arg actor "$ACTOR" \
+            --arg commit "${COMMIT:0:7}" \
+            --arg url "$RUN_URL" \
+            '{
+              text: (
+                $status +
+                "\nProject: Dimitrios Author" +
+                "\nEnvironment: Staging" +
+                "\nBranch: main" +
+                "\nDeployed by: " + $actor +
+                "\nCommit: " + $commit +
+                "\nWebsite: https://dimitrios.techciaga.com" +
+                "\nWorkflow: " + $url
+              )
+            }')
+
+          curl -fsS --max-time 15 \
+            -X POST \
+            -H "Content-Type: application/json" \
+            --data "$PAYLOAD" \
+            "$SLACK_WEBHOOK_URL"
+
+      - name: Cleanup SSH Key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
