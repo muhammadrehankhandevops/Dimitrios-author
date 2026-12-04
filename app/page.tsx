@@ -9,6 +9,8 @@ import Landscape, {
 } from "@/components/Landscape";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { BookOverlays, OverlayButton } from "@/components/book-overlays";
+import { book } from "@/lib/book";
 import {
   BookCover,
   Br,
@@ -361,30 +363,83 @@ export default function Home() {
               inset: "-8.28% -0.8%",
             }}
           />
-          <div className="flex flex-col items-start gap-5 xl:contents">
-            <Eyebrow className="xl:absolute xl:left-[1000px] xl:top-[174px]">
-              DISCOVER THE BOOK
-            </Eyebrow>
-            <Heading
-              white="HAVE YOU READ"
-              blue="DIMITRIOS LATELY?"
-              size={100}
-              leading={98}
-              className="xl:absolute xl:left-[1000px] xl:top-[234px] xl:w-[736px]"
-            />
-            <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[469px] xl:w-[680px] xl:text-[23px] xl:leading-[37px]">
-              A collection of essays, short reflections, and poetry exploring
-              friendship, injustice, perseverance, and the quiet strength of
-              kindness in modern life.
-            </p>
-            <PrimaryButton
-              href="/the-book"
-              arrow="arrow-dark-2.svg"
-              className="mt-2 xl:absolute xl:left-[1000px] xl:top-[625px] xl:mt-0 xl:w-[253px] xl:px-[27px]"
-            >
-              EXPLORE THE BOOK
-            </PrimaryButton>
-          </div>
+          <BookOverlays>
+            <div className="flex flex-col items-start gap-5 xl:contents">
+              <Heading
+                white="HAVE YOU READ"
+                blue="DIMITRIOS LATELY?"
+                size={90}
+                leading={91}
+                className="xl:absolute xl:left-[969px] xl:top-[209px] xl:w-[649px]"
+              />
+              <p className="font-sans text-[18px] font-medium leading-[28px] tracking-[0.03px] text-mist xl:absolute xl:left-[969px] xl:top-[388px] xl:text-[25px] xl:leading-[36px]">
+                By Dimitrios Laskaris
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 xl:absolute xl:left-[969px] xl:top-[452px] xl:h-[36px] xl:flex-nowrap xl:gap-0">
+                <div className="flex gap-[6px]" role="img" aria-label="Not yet rated">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={n} alt="" src="/assets/star-outline.svg" width={26} height={26} />
+                  ))}
+                </div>
+                <p className="font-sans text-[17px] font-medium leading-[30px] tracking-[0.03px] text-[#c3d9e9] xl:ml-[16px] xl:text-[19px]">
+                  Not yet rated
+                </p>
+                <span
+                  className="hidden h-[20px] w-px bg-[rgba(190,218,242,0.35)] xl:ml-[17px] xl:block"
+                  aria-hidden
+                />
+                <OverlayButton
+                  overlay="reader-reviews"
+                  className="link font-sans text-[17px] font-bold leading-[32px] text-[#68ceff] underline [text-underline-position:from-font] xl:ml-[23px] xl:text-[19px]"
+                >
+                  View All Reviews
+                </OverlayButton>
+              </div>
+              <p className="body-copy xl:absolute xl:left-[971px] xl:top-[501px] xl:w-[859px] xl:text-[23px] xl:leading-[36px]">
+                A thoughtful collection of essays, reflections, and poetry
+                exploring life, friendship, kindness, perseverance, and the
+                connections that make us human.
+              </p>
+              <div className="mt-2 grid w-full gap-3 sm:grid-cols-2 xl:absolute xl:left-[972px] xl:top-[605px] xl:mt-0 xl:block xl:h-[152px] xl:w-[526px]">
+                <a
+                  href={book.readUrl}
+                  download
+                  className="btn btn-primary justify-center gap-[17px] px-0 xl:absolute xl:left-0 xl:top-0 xl:w-[250px]"
+                >
+                  <span>READ BOOK</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img alt="" src="/assets/icon-download.svg" width={22} height={22} />
+                </a>
+                <OverlayButton
+                  overlay="listen"
+                  className="btn btn-outline justify-center gap-[17px] bg-[rgba(3,26,50,0.78)] px-0 xl:absolute xl:left-[262px] xl:top-0 xl:w-[250px]"
+                >
+                  <span>LISTEN NOVEL</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img alt="" src="/assets/icon-headphones.svg" width={22} height={22} />
+                </OverlayButton>
+                <a
+                  href={book.buyUrl || "#"}
+                  target={book.buyUrl ? "_blank" : undefined}
+                  rel={book.buyUrl ? "noopener noreferrer" : undefined}
+                  className="btn btn-outline justify-center gap-[17px] bg-[rgba(3,26,50,0.78)] px-0 xl:absolute xl:left-0 xl:top-[77px] xl:w-[250px]"
+                >
+                  <span>BUY THIS BOOK</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img alt="" src="/assets/icon-external.svg" width={22} height={22} />
+                </a>
+                <OverlayButton
+                  overlay="write-review"
+                  className="btn btn-outline justify-center gap-[17px] bg-[rgba(3,26,50,0.78)] px-0 xl:absolute xl:left-[262px] xl:top-[77px] xl:w-[250px]"
+                >
+                  <span>WRITE A REVIEW</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img alt="" src="/assets/icon-review.svg" width={22} height={22} />
+                </OverlayButton>
+              </div>
+            </div>
+          </BookOverlays>
         </div>
       </section>
 
