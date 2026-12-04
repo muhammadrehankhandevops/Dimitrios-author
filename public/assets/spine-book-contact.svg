@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="505.474" height="56.3158" viewBox="0 0 505.474 56.3158" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Contact shadow along lower board" filter="url(#filter0_f_0_32)">
+<path d="M7.57895 4.89474L71.1053 36.2105L499.684 4L501.474 16.5263L71.1053 52.3158L4 20.1053L7.57895 4.89474Z" fill="#000207" fill-opacity="0.98"/>
+</g>
+<defs>
+<filter id="filter0_f_0_32" x="0" y="0" width="505.474" height="56.3158" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_0_32"/>
+</filter>
+</defs>
+</svg>

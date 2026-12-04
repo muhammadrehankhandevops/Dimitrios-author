@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-bebas);
+  --font-serif: var(--font-lora);
+  --color-night: #031426;
+  --color-sky: #7dd8ff;
+  --color-sky-bright: #55ceff;
+  --color-snow: #f6faff;
+  --color-mist: #dce8f4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: #031426;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #031426;
+  color: #f6faff;
+  overflow-x: hidden;
+}
+
+@layer components {
+  /* Below 1280px the page is a normal fluid layout. From 1280px up it is the
+     exact 1920px Figma composition, scaled to the viewport width (--s is set
+     in app/layout.tsx before first paint). */
+  .canvas {
+    position: relative;
+    overflow: hidden;
+    background: #031426;
+  }
+
+  @media (min-width: 1280px) {
+    .canvas {
+      width: 1920px;
+      height: var(--canvas-h);
+      zoom: var(--s, 1);
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-manrope);
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 3.5px;
+    color: #7dd8ff;
+  }
+
+  @media (min-width: 1280px) {
+    .eyebrow {
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 4.5px;
+      white-space: nowrap;
+    }
+  }
+
+  .display-heading {
+    font-size: clamp(40px, 5vw + 10px, var(--size));
+    line-height: 1.02;
+  }
+
+  @media (min-width: 1280px) {
+    .display-heading {
+      font-size: var(--size);
+      line-height: var(--lead);
+    }
+  }
+
+  .display {
+    font-family: var(--font-bebas);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .display-white {
+    background-image: linear-gradient(180deg, #ffffff 0%, #f2f8ff 57%, #b1c9df 100%);
+  }
+
+  .display-blue {
+    background-image: linear-gradient(
+      180deg,
+      rgb(211, 239, 255) 0%,
+      rgb(124, 220, 255) 24%,
+      rgb(43, 180, 251) 62%,
+      rgb(7, 131, 220) 100%
+    );
+  }
+
+  .body-copy {
+    font-family: var(--font-manrope);
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 28px;
+    letter-spacing: 0.03px;
+    color: #dce8f4;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 17px;
+    height: 56px;
+    padding: 0 24px;
+    border-radius: 32px;
+    font-family: var(--font-manrope);
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: filter 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  @media (min-width: 1280px) {
+    .btn {
+      height: 64px;
+      font-size: 15px;
+    }
+  }
+
+  .btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    justify-content: space-between;
+    color: #03182a;
+    background-image: linear-gradient(180deg, #70d6ff 0%, #3abaff 56%, #159ff0 100%);
+    filter: drop-shadow(0px 6px 12px rgba(0, 138, 232, 0.23));
+  }
+
+  .btn-primary:hover {
+    filter: drop-shadow(0px 6px 12px rgba(0, 138, 232, 0.23)) brightness(1.08);
+  }
+
+  .btn-outline {
+    color: #f6faff;
+    border: 1.3px solid rgba(190, 218, 242, 0.56);
+  }
+
+  .btn img {
+    transition: transform 0.2s ease;
+  }
+
+  .btn:hover img {
+    transform: translateX(4px);
+  }
+
+  .link {
+    transition: color 0.2s ease;
+  }
+
+  .link:hover {
+    color: #55ceff;
+  }
 }

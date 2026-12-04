@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1280" height="743" viewBox="0 0 1280 743" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Dusk behind reflection" filter="url(#filter0_f_0_8)">
+<ellipse cx="640" cy="371.5" rx="515" ry="246.5" fill="#041833" fill-opacity="0.41"/>
+</g>
+<defs>
+<filter id="filter0_f_0_8" x="0" y="0" width="1280" height="743" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="62.5" result="effect1_foregroundBlur_0_8"/>
+</filter>
+</defs>
+</svg>

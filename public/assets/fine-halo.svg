@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="114" height="114" viewBox="0 0 114 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Fine halo">
+<circle cx="57" cy="57" r="57" fill="url(#paint0_linear_0_18)"/>
+<circle cx="57" cy="57" r="56.5" stroke="#B3DEFF" stroke-opacity="0.2"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_18" x1="57" y1="0" x2="57" y2="114" gradientUnits="userSpaceOnUse">
+<stop stop-color="#79CAFF" stop-opacity="0.09"/>
+<stop offset="1" stop-color="#A0DDFF" stop-opacity="0.025"/>
+</linearGradient>
+</defs>
+</svg>
