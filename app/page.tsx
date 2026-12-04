@@ -259,8 +259,9 @@ export default function Home() {
             <Image
               src="/assets/author.png"
               alt="Dimitrios Laskaris in Greece"
-              width={633}
-              height={259}
+              width={1266}
+              height={518}
+              quality={90}
               sizes="(min-width: 1280px) 62vw, 100vw"
               className="absolute left-[-21.46%] top-0 h-full w-[163.85%] max-w-none"
             />

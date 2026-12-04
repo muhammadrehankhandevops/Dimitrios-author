@@ -215,8 +215,9 @@ function FramedPhotograph() {
         <Image
           src="/assets/author.png"
           alt="Dimitrios Laskaris in Greece"
-          width={633}
-          height={259}
+          width={1266}
+          height={518}
+          quality={90}
           sizes="(min-width: 1280px) 52vw, 100vw"
           className="absolute left-[-24.18%] top-0 h-full w-[176.46%] max-w-none"
         />
