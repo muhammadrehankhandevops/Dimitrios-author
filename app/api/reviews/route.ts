@@ -1,45 +1,21 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { connection } from "next/server";
+import { addReview, listReviews, toPublic, type Review } from "@/lib/reviews";
 
 /**
- * Reader reviews, stored as JSON on disk (`data/reviews.json`, git-ignored).
- *
- * TODO: move to a database (or a moderated store) before scaling — the
- * container filesystem is not persistent across deploys.
+ * Reader reviews API. Storage lives in `lib/reviews.ts` (MongoDB via
+ * `MONGODB_URI`; a local JSON file in development when it is unset).
  */
 
-const dataDir = path.join(process.cwd(), "data");
-const dataFile = path.join(dataDir, "reviews.json");
-
-type StoredReview = {
-  id: string;
-  name: string;
-  email: string;
-  location: string;
-  rating: number;
-  review: string;
-  createdAt: string;
-};
-
-async function readReviews(): Promise<StoredReview[]> {
-  try {
-    const parsed = JSON.parse(await fs.readFile(dataFile, "utf8"));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function toPublic({ id, name, location, rating, review, createdAt }: StoredReview) {
-  return { id, name, location, rating, review, createdAt };
-}
+const UNAVAILABLE = "Reviews are temporarily unavailable. Please try again later.";
 
 export async function GET() {
   await connection();
-  const reviews = await readReviews();
-  reviews.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  return Response.json({ reviews: reviews.map(toPublic) });
+  try {
+    return Response.json({ reviews: await listReviews() });
+  } catch (error) {
+    console.error("[reviews] list failed:", error);
+    return Response.json({ ok: false, error: UNAVAILABLE }, { status: 503 });
+  }
 }
 
 const text = (value: unknown, max: number) =>
@@ -72,7 +48,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "Please write a few words about the book." }, { status: 400 });
   }
 
-  const entry: StoredReview = {
+  const entry: Review = {
     id: crypto.randomUUID(),
     name,
     email,
@@ -82,10 +58,12 @@ export async function POST(request: Request) {
     createdAt: new Date().toISOString(),
   };
 
-  const reviews = await readReviews();
-  reviews.push(entry);
-  await fs.mkdir(dataDir, { recursive: true });
-  await fs.writeFile(dataFile, JSON.stringify(reviews, null, 2), "utf8");
+  try {
+    await addReview(entry);
+  } catch (error) {
+    console.error("[reviews] save failed:", error);
+    return Response.json({ ok: false, error: UNAVAILABLE }, { status: 503 });
+  }
 
   return Response.json({ ok: true, review: toPublic(entry) });
 }

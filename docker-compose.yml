@@ -13,6 +13,10 @@ services:
     environment:
       NODE_ENV: production
       NEXT_TELEMETRY_DISABLED: "1"
+      # Reader reviews store. Set these in a .env file next to this compose
+      # file (see .env.example); it is never copied into the image.
+      MONGODB_URI: ${MONGODB_URI:-}
+      MONGODB_DB: ${MONGODB_DB:-dimitrios}
 
     restart: always
 
