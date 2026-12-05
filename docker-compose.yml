@@ -17,6 +17,10 @@ services:
       # file (see .env.example); it is never copied into the image.
       MONGODB_URI: ${MONGODB_URI:-}
       MONGODB_DB: ${MONGODB_DB:-dimitrios}
+      # Contact form delivery (SMTP2GO HTTP API), also from .env.
+      SMTP2GO_API_KEY: ${SMTP2GO_API_KEY:-}
+      CONTACT_FROM_EMAIL: ${CONTACT_FROM_EMAIL:-}
+      CONTACT_TO_EMAIL: ${CONTACT_TO_EMAIL:-}
 
     restart: always
 

@@ -66,6 +66,30 @@ Where to run MongoDB, either works:
 
 Reviews are inserted as-is (no moderation). To hide one, delete its document from the `reviews` collection.
 
+## Contact form (SMTP2GO)
+
+`app/api/contact/route.ts` emails each submission through the SMTP2GO HTTP API (`lib/mail.ts`, plain `fetch`, no SMTP client). The visitor's address is set as `Reply-To`, so replying from the inbox answers them directly.
+
+| Variable             | Required           | Description                                                                                  |
+| -------------------- | ------------------ | -------------------------------------------------------------------------------------------- |
+| `SMTP2GO_API_KEY`    | yes, in production | API key from SMTP2GO → Settings → API Keys (`api-` + 32 chars); needs the "Send email" permission |
+| `CONTACT_FROM_EMAIL` | yes, in production | Sender shown on the email, e.g. `Dimitrios Laskaris Website <noreply@dimitrios.techciaga.com>`. The address or its domain must be a **verified sender** in SMTP2GO (Sending → Verified Senders), otherwise SMTP2GO rejects the send |
+| `CONTACT_TO_EMAIL`   | yes, in production | Inbox that receives the messages; comma-separate for several                                 |
+
+Add the three values to the same server-side `.env` as the MongoDB settings and `docker compose up -d --build`; the compose file passes them through.
+
+Behaviour without them: `next dev` logs the message to the console and reports success; a production build answers `503` and logs which variables are missing. Delivery errors from SMTP2GO (unverified sender, bad key, quota) come back as `502` with the SMTP2GO error in `docker logs dimitrios-frontend`.
+
+Check after deploying:
+
+```
+curl -s -X POST https://dimitrios.techciaga.com/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"firstName":"Deploy","lastName":"Check","email":"you@example.com","subject":"SMTP2GO test","message":"Testing the contact form after deploy."}'
+```
+
+`{"ok":true}` and an email in the `CONTACT_TO_EMAIL` inbox means it works. The form also has a hidden honeypot field (`company`); submissions that fill it are dropped silently.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

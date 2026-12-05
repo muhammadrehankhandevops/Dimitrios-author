@@ -36,6 +36,15 @@ export default function ContactForm() {
       noValidate
       className="relative mx-auto mt-6 w-full max-w-[1140px] rounded-[22px] text-left border border-[rgba(190,218,242,0.24)] bg-[rgba(4,24,44,0.84)] p-6 drop-shadow-[0px_12px_20px_rgba(0,6,17,0.22)] sm:p-10 xl:absolute xl:left-[390px] xl:top-[224px] xl:h-[794px] xl:w-[1140px] xl:max-w-none xl:p-0"
     >
+      {/* Honeypot: hidden from people, filled by bots; the API drops such submissions. */}
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] top-0 h-px w-px opacity-0"
+      />
       <div className="grid gap-6 md:grid-cols-2 xl:contents">
         <Field
           label="First Name"
