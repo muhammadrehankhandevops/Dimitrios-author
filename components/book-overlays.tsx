@@ -19,7 +19,7 @@ import { Field } from "@/components/FormField";
 import { Heading, Shade } from "@/components/ui";
 import { book } from "@/lib/book";
 
-export type OverlayKind = "write-review" | "reader-reviews" | "listen";
+export type OverlayKind = "write-review" | "reader-reviews" | "listen" | "buy";
 
 const OverlayContext = createContext<(kind: OverlayKind) => void>(() => {});
 
@@ -57,6 +57,7 @@ export function BookOverlays({ children }: { children: ReactNode }) {
               {open === "write-review" && <WriteReviewDialog onClose={close} />}
               {open === "reader-reviews" && <ReaderReviewsDialog onClose={close} />}
               {open === "listen" && <ListenNovelDialog onClose={close} />}
+              {open === "buy" && <BuyBookDialog onClose={close} />}
             </div>
           </div>,
           document.body,
@@ -190,6 +191,66 @@ function StarRating({ value, onChange }: { value: number; onChange: (n: number) 
 }
 
 type Status = "idle" | "sending" | "sent" | "error";
+
+function BuyBookDialog({ onClose }: { onClose: () => void }) {
+  return (
+    <Dialog label="Buy this book" onClose={onClose} className="max-w-[860px]">
+      <div className="px-5 pb-8 pt-10 sm:px-10 xl:px-[55px] xl:pb-[44px] xl:pt-[42px]">
+        <Heading inline white="BUY THIS" blue="BOOK" size={60} leading={66} className="pr-10 text-center xl:pr-0" />
+        <p className="mt-[10px] text-center font-sans text-[17px] font-medium leading-[26px] tracking-[0.03px] text-mist xl:text-[20px] xl:leading-[30px]">
+          Choose your preferred store. Each link opens in a new tab.
+        </p>
+
+        <ul className="mt-[30px] flex flex-wrap justify-center gap-[14px] xl:gap-[18px]">
+          {book.stores.map((store) => (
+            <li key={store.id} className="w-[calc(50%-7px)] xl:w-[236px]">
+              <a
+                href={store.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col items-center rounded-[16px] border border-[rgba(190,218,242,0.22)] bg-[rgba(10,35,60,0.84)] p-[10px] transition-colors hover:border-[rgba(104,206,255,0.7)] hover:bg-[rgba(14,46,78,0.92)] focus-visible:border-[rgba(104,206,255,0.9)] focus-visible:outline-none sm:p-[14px]"
+              >
+                <span className="flex h-[60px] w-full items-center justify-center rounded-[10px] bg-white px-[12px] sm:h-[72px] sm:px-[18px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt={`${store.name} logo`}
+                    src={store.logo}
+                    height={store.logoHeight}
+                    style={
+                      {
+                        "--logo-h": `${store.logoHeight}px`,
+                        "--logo-h-sm": `${Math.round(store.logoHeight * 0.78)}px`,
+                      } as CSSProperties
+                    }
+                    className="h-[var(--logo-h-sm)] w-auto max-w-full sm:h-[var(--logo-h)]"
+                  />
+                </span>
+                <span className="mt-[10px] flex items-center gap-[7px] whitespace-nowrap font-sans text-[14px] font-bold leading-[22px] text-snow sm:mt-[12px] sm:text-[16px] sm:leading-[24px]">
+                  {store.name}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt=""
+                    src="/assets/icon-external.svg"
+                    width={15}
+                    height={15}
+                    className="hidden opacity-60 transition-opacity group-hover:opacity-100 sm:block"
+                  />
+                </span>
+                <span className="font-sans text-[13px] font-medium leading-[20px] tracking-[0.03px] text-[#9dbad3]">
+                  {store.region}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-[24px] text-center font-sans text-[13px] font-medium leading-[20px] tracking-[0.03px] text-[#9dbad3]">
+          ISBN {book.isbn} · Prices and availability are set by each store.
+        </p>
+      </div>
+    </Dialog>
+  );
+}
 
 function WriteReviewDialog({ onClose }: { onClose: () => void }) {
   const [rating, setRating] = useState(0);

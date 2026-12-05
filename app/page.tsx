@@ -419,16 +419,14 @@ export default function Home() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img alt="" src="/assets/icon-headphones.svg" width={22} height={22} />
                 </OverlayButton>
-                <a
-                  href={book.buyUrl || "#"}
-                  target={book.buyUrl ? "_blank" : undefined}
-                  rel={book.buyUrl ? "noopener noreferrer" : undefined}
+                <OverlayButton
+                  overlay="buy"
                   className="btn btn-outline justify-center gap-[17px] bg-[rgba(3,26,50,0.78)] px-0 xl:absolute xl:left-0 xl:top-[77px] xl:w-[250px]"
                 >
                   <span>BUY THIS BOOK</span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img alt="" src="/assets/icon-external.svg" width={22} height={22} />
-                </a>
+                </OverlayButton>
                 <OverlayButton
                   overlay="write-review"
                   className="btn btn-outline justify-center gap-[17px] bg-[rgba(3,26,50,0.78)] px-0 xl:absolute xl:left-[262px] xl:top-[77px] xl:w-[250px]"
