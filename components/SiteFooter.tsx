@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { navItems } from "./nav";
@@ -12,14 +13,17 @@ export default function SiteFooter({ top }: { top: number }) {
 
       <div className="grid gap-12 py-14 md:grid-cols-[1.5fr_1fr_1fr] md:gap-8 xl:contents">
         <div className="xl:absolute xl:left-[192px] xl:top-[136px] xl:w-[444px]">
-          <Link
-            href="/"
-            className="block font-display text-[34px] leading-[42px] tracking-[1px] text-snow xl:text-[44px] xl:leading-[54px]"
-          >
-            DIMITRIOS LASKARIS
+          <Link href="/" aria-label="Dimitrios Jim Laskaris — home" className="block w-fit xl:ml-[2px] xl:mt-[10px]">
+            {/* Same logo as the header; 359×72 in the Figma footer. */}
+            <Image
+              src="/assets/logo-djl.png"
+              alt="Dimitrios Jim Laskaris"
+              width={358}
+              height={72}
+              className="h-[56px] w-auto xl:h-[72px]"
+            />
           </Link>
-          <p className="eyebrow mt-[12px] xl:mt-[16px]">AUTHOR &amp; WRITER</p>
-          <p className="body-copy mt-[24px] max-w-[425px] xl:mt-[32px] xl:w-[425px] xl:text-[21px] xl:leading-[34px]">
+          <p className="body-copy mt-[24px] max-w-[425px] xl:mt-[37px] xl:w-[425px] xl:text-[21px] xl:leading-[34px]">
             Thoughtful essays and reflections on life, people, kindness, and the
             human experience.
           </p>

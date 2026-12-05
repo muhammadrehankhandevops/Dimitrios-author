@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { navItems, type NavPage } from "./nav";
@@ -24,9 +25,13 @@ export default function MobileMenu({ current }: { current: NavPage }) {
       {open && (
         <div className="fixed inset-0 z-50 flex flex-col bg-[rgba(3,20,38,0.96)] px-6 py-5 backdrop-blur-sm">
           <div className="flex items-center justify-between">
-            <span className="font-display text-[28px] leading-[36px] tracking-[1px] text-snow">
-              DIMITRIOS LASKARIS
-            </span>
+            <Image
+              src="/assets/logo-djl.png"
+              alt="Dimitrios Jim Laskaris"
+              width={199}
+              height={40}
+              className="h-[40px] w-auto"
+            />
             <button
               type="button"
               aria-label="Close menu"
