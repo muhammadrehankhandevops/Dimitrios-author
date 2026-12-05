@@ -10,6 +10,7 @@ import Landscape, {
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { BookOverlays, OverlayButton } from "@/components/book-overlays";
+import RatingSummary from "@/components/RatingSummary";
 import { book } from "@/lib/book";
 import {
   BookCover,
@@ -376,15 +377,7 @@ export default function Home() {
                 By Dimitrios Laskaris
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 xl:absolute xl:left-[969px] xl:top-[452px] xl:h-[36px] xl:flex-nowrap xl:gap-0">
-                <div className="flex gap-[6px]" role="img" aria-label="Not yet rated">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={n} alt="" src="/assets/star-outline.svg" width={26} height={26} />
-                  ))}
-                </div>
-                <p className="font-sans text-[17px] font-medium leading-[30px] tracking-[0.03px] text-[#c3d9e9] xl:ml-[16px] xl:text-[19px]">
-                  Not yet rated
-                </p>
+                <RatingSummary />
                 <span
                   className="hidden h-[20px] w-px bg-[rgba(190,218,242,0.35)] xl:ml-[17px] xl:block"
                   aria-hidden

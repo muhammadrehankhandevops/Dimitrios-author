@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { addReview, listReviews, toPublic, type Review } from "@/lib/reviews";
+import { addReview, listReviews, reviewSummary, toPublic, type Review } from "@/lib/reviews";
 
 /**
  * Reader reviews API. Storage lives in `lib/reviews.ts` (MongoDB via
@@ -8,10 +8,17 @@ import { addReview, listReviews, toPublic, type Review } from "@/lib/reviews";
 
 const UNAVAILABLE = "Reviews are temporarily unavailable. Please try again later.";
 
-export async function GET() {
+/**
+ * GET /api/reviews            → { reviews, summary }
+ * GET /api/reviews?summary=1  → { summary }   (count + average only)
+ */
+export async function GET(request: Request) {
   await connection();
+  const summaryOnly = new URL(request.url).searchParams.has("summary");
   try {
-    return Response.json({ reviews: await listReviews() });
+    if (summaryOnly) return Response.json({ summary: await reviewSummary() });
+    const [reviews, summary] = await Promise.all([listReviews(), reviewSummary()]);
+    return Response.json({ reviews, summary });
   } catch (error) {
     console.error("[reviews] list failed:", error);
     return Response.json({ ok: false, error: UNAVAILABLE }, { status: 503 });

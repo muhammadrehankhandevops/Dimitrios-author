@@ -49,6 +49,20 @@ export async function listReviews(): Promise<PublicReview[]> {
   }
 }
 
+export type ReviewSummary = { count: number; average: number };
+
+/** Number of reviews and their mean rating (0 when there are none). */
+export async function reviewSummary(): Promise<ReviewSummary> {
+  switch (reviewsBackend()) {
+    case "mongodb":
+      return mongoSummary();
+    case "file":
+      return fileSummary();
+    default:
+      throw new Error("MONGODB_URI is not set; reviews store unavailable in production");
+  }
+}
+
 export async function addReview(entry: Review): Promise<void> {
   switch (reviewsBackend()) {
     case "mongodb":
@@ -91,6 +105,16 @@ async function mongoAdd(entry: Review): Promise<void> {
   await col.insertOne({ ...entry });
 }
 
+async function mongoSummary(): Promise<ReviewSummary> {
+  const col = await collection();
+  const [row] = await col
+    .aggregate<{ count: number; average: number }>([
+      { $group: { _id: null, count: { $sum: 1 }, average: { $avg: "$rating" } } },
+    ])
+    .toArray();
+  return row ? { count: row.count, average: row.average } : { count: 0, average: 0 };
+}
+
 /* ---------- JSON file (development only) ---------- */
 
 const dataDir = path.join(process.cwd(), "data");
@@ -114,6 +138,13 @@ async function fileList(): Promise<PublicReview[]> {
   const reviews = await fileRead();
   reviews.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   return reviews.slice(0, LIST_LIMIT).map(toPublic);
+}
+
+async function fileSummary(): Promise<ReviewSummary> {
+  const reviews = await fileRead();
+  if (reviews.length === 0) return { count: 0, average: 0 };
+  const total = reviews.reduce((sum, r) => sum + r.rating, 0);
+  return { count: reviews.length, average: total / reviews.length };
 }
 
 async function fileAdd(entry: Review): Promise<void> {

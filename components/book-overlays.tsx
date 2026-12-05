@@ -16,6 +16,7 @@ import {
 import { createPortal } from "react-dom";
 import AudioPlayer from "@/components/AudioPlayer";
 import { Field } from "@/components/FormField";
+import { REVIEWS_CHANGED_EVENT } from "@/components/RatingSummary";
 import { Heading, Shade } from "@/components/ui";
 import { book } from "@/lib/book";
 
@@ -278,6 +279,7 @@ function WriteReviewDialog({ onClose }: { onClose: () => void }) {
       form.reset();
       setRating(0);
       setStatus("sent");
+      window.dispatchEvent(new Event(REVIEWS_CHANGED_EVENT));
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Something went wrong.");
