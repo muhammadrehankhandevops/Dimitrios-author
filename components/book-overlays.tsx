@@ -27,12 +27,27 @@ const OverlayContext = createContext<(kind: OverlayKind) => void>(() => {});
 /** Hosts the book dialogs. Wrap the markup whose buttons open them. */
 export function BookOverlays({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState<OverlayKind | null>(null);
-  const close = useCallback(() => setOpen(null), []);
+  const [closing, setClosing] = useState(false);
+  const show = useCallback((kind: OverlayKind) => {
+    setClosing(false);
+    setOpen(kind);
+  }, []);
+  const close = useCallback(() => setClosing(true), []);
+
+  // Let the exit animation (globals.css, [data-closing]) play before unmounting.
+  useEffect(() => {
+    if (!closing) return;
+    const timer = setTimeout(() => {
+      setOpen(null);
+      setClosing(false);
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [closing]);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(null);
+      if (event.key === "Escape") close();
     };
     document.addEventListener("keydown", onKey);
     const { overflow } = document.body.style;
@@ -41,14 +56,17 @@ export function BookOverlays({ children }: { children: ReactNode }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
     };
-  }, [open]);
+  }, [open, close]);
 
   return (
-    <OverlayContext.Provider value={setOpen}>
+    <OverlayContext.Provider value={show}>
       {children}
       {open &&
         createPortal(
-          <div className="fixed inset-0 z-50 overflow-y-auto bg-[rgba(1,9,20,0.72)] backdrop-blur-[4px] xl:[zoom:var(--s)]">
+          <div
+            data-closing={closing ? "" : undefined}
+            className="anim-fade-in fixed inset-0 z-50 overflow-y-auto bg-[rgba(1,9,20,0.72)] backdrop-blur-[4px] xl:[zoom:var(--s)]"
+          >
             <div
               className="flex min-h-full items-center justify-center p-4 sm:p-6 xl:p-0"
               onMouseDown={(event) => {
@@ -112,7 +130,7 @@ function Dialog({
       role="dialog"
       aria-modal="true"
       aria-label={label}
-      className={`relative w-full overflow-hidden rounded-[22px] border border-[rgba(190,218,242,0.24)] shadow-[0px_18px_55px_0px_rgba(0,3,8,0.5)] outline-none ${className}`}
+      className={`anim-dialog-in relative w-full overflow-hidden rounded-[22px] border border-[rgba(190,218,242,0.24)] shadow-[0px_18px_55px_0px_rgba(0,3,8,0.5)] outline-none ${className}`}
       style={{ backgroundImage: dialogGradient, ...style }}
     >
       {children}
@@ -120,7 +138,7 @@ function Dialog({
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute right-4 top-4 flex size-[44px] items-center justify-center rounded-[22px] border border-[rgba(190,218,242,0.38)] bg-[rgba(3,20,38,0.76)] transition-colors hover:bg-[rgba(12,44,76,0.9)] xl:right-[23px] xl:top-[21px]"
+        className="absolute right-4 top-4 flex size-[44px] items-center justify-center rounded-[22px] border border-[rgba(190,218,242,0.38)] bg-[rgba(3,20,38,0.76)] transition-[background-color,rotate] duration-300 hover:rotate-90 hover:bg-[rgba(12,44,76,0.9)] xl:right-[23px] xl:top-[21px]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img alt="" src="/assets/icon-close.svg" width={24} height={24} />
@@ -197,19 +215,31 @@ function BuyBookDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog label="Buy this book" onClose={onClose} className="max-w-[860px]">
       <div className="px-5 pb-8 pt-10 sm:px-10 xl:px-[55px] xl:pb-[44px] xl:pt-[42px]">
-        <Heading inline white="BUY THIS" blue="BOOK" size={60} leading={66} className="pr-10 text-center xl:pr-0" />
+        <Heading
+          inline
+          reveal={false}
+          white="BUY THIS"
+          blue="BOOK"
+          size={60}
+          leading={66}
+          className="pr-10 text-center xl:pr-0"
+        />
         <p className="mt-[10px] text-center font-sans text-[17px] font-medium leading-[26px] tracking-[0.03px] text-mist xl:text-[20px] xl:leading-[30px]">
           Choose your preferred store. Each link opens in a new tab.
         </p>
 
         <ul className="mt-[30px] flex flex-wrap justify-center gap-[14px] xl:gap-[18px]">
-          {book.stores.map((store) => (
-            <li key={store.id} className="w-[calc(50%-7px)] xl:w-[236px]">
+          {book.stores.map((store, i) => (
+            <li
+              key={store.id}
+              className="anim-rise w-[calc(50%-7px)] xl:w-[236px]"
+              style={{ animationDelay: `${120 + i * 45}ms` }}
+            >
               <a
                 href={store.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col items-center rounded-[16px] border border-[rgba(190,218,242,0.22)] bg-[rgba(10,35,60,0.84)] p-[10px] transition-colors hover:border-[rgba(104,206,255,0.7)] hover:bg-[rgba(14,46,78,0.92)] focus-visible:border-[rgba(104,206,255,0.9)] focus-visible:outline-none sm:p-[14px]"
+                className="group flex h-full flex-col items-center rounded-[16px] border border-[rgba(190,218,242,0.22)] bg-[rgba(10,35,60,0.84)] p-[10px] transition-[translate,border-color,background-color,box-shadow] duration-300 hover:-translate-y-[3px] hover:border-[rgba(104,206,255,0.7)] hover:bg-[rgba(14,46,78,0.92)] hover:shadow-[0_14px_30px_rgba(0,12,30,0.45)] focus-visible:border-[rgba(104,206,255,0.9)] focus-visible:outline-none sm:p-[14px]"
               >
                 <span className="flex h-[60px] w-full items-center justify-center rounded-[10px] bg-white px-[12px] sm:h-[72px] sm:px-[18px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -293,7 +323,15 @@ function WriteReviewDialog({ onClose }: { onClose: () => void }) {
         noValidate
         className="px-5 pb-8 pt-10 sm:px-10 xl:px-[55px] xl:pb-[29px] xl:pt-[42px]"
       >
-        <Heading inline white="WRITE A" blue="REVIEW" size={60} leading={66} className="pr-10 text-center xl:pr-0" />
+        <Heading
+          inline
+          reveal={false}
+          white="WRITE A"
+          blue="REVIEW"
+          size={60}
+          leading={66}
+          className="pr-10 text-center xl:pr-0"
+        />
         <p className="mt-[10px] text-center font-sans text-[17px] font-medium leading-[26px] tracking-[0.03px] text-mist xl:text-[20px] xl:leading-[30px]">
           Share your thoughts and reading experience.
         </p>
@@ -413,9 +451,12 @@ const sampleReviews: Review[] = [
   },
 ];
 
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({ review, delay = 0 }: { review: Review; delay?: number }) {
   return (
-    <article className="rounded-[15px] border border-[rgba(190,218,242,0.18)] bg-[rgba(11,38,64,0.73)] px-4 pb-6 pt-5 sm:px-[25px] sm:pb-[30px] sm:pt-[24px]">
+    <article
+      className="anim-rise rounded-[15px] border border-[rgba(190,218,242,0.18)] bg-[rgba(11,38,64,0.73)] px-4 pb-6 pt-5 sm:px-[25px] sm:pb-[30px] sm:pt-[24px]"
+      style={{ animationDelay: `${delay}ms` }}
+    >
       <div className="flex gap-4 sm:gap-[20px]">
         <div className="relative mt-[2px] size-[54px] shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -484,7 +525,15 @@ function ReaderReviewsDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog label="Reader reviews" onClose={onClose} className="max-w-[910px]">
       <div className="px-4 pb-8 pt-10 sm:px-8 xl:px-[43px] xl:pb-[51px] xl:pt-[42px]">
-        <Heading inline white="READER" blue="REVIEWS" size={60} leading={66} className="pr-10 text-center xl:pr-0" />
+        <Heading
+          inline
+          reveal={false}
+          white="READER"
+          blue="REVIEWS"
+          size={60}
+          leading={66}
+          className="pr-10 text-center xl:pr-0"
+        />
         <p className="mt-[10px] text-center font-sans text-[18px] font-medium leading-[30px] tracking-[0.03px] text-mist xl:text-[21px]">
           Have You Read Dimitrios Lately?
         </p>
@@ -492,8 +541,8 @@ function ReaderReviewsDialog({ onClose }: { onClose: () => void }) {
           {note}
         </p>
         <div className="mt-[24px] max-h-[60vh] space-y-[16px] overflow-y-auto xl:h-[530px] xl:max-h-none">
-          {list.map((review) => (
-            <ReviewCard key={review.id} review={review} />
+          {list.map((review, i) => (
+            <ReviewCard key={review.id} review={review} delay={Math.min(i, 6) * 70} />
           ))}
         </div>
       </div>
@@ -620,6 +669,7 @@ function ListenNovelDialog({ onClose }: { onClose: () => void }) {
         </div>
         <Heading
           inline
+          reveal={false}
           white="HAVE YOU READ"
           blue="DIMITRIOS LATELY?"
           size={58}

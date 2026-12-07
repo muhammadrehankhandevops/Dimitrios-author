@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { reveal } from "./motion";
 import { navItems } from "./nav";
 
 export default function SiteFooter({ top }: { top: number }) {
@@ -9,10 +10,13 @@ export default function SiteFooter({ top }: { top: number }) {
       className="relative px-6 pb-10 sm:px-10 md:px-16 xl:absolute xl:left-0 xl:top-(--top) xl:h-[589px] xl:w-[1920px] xl:p-0"
       style={{ "--top": `${top}px` } as CSSProperties}
     >
-      <div className="h-px bg-[rgba(179,217,236,0.19)] xl:absolute xl:left-[192px] xl:top-[68px] xl:w-[1536px]" />
+      <div
+        {...reveal("line")}
+        className="h-px bg-[rgba(179,217,236,0.19)] xl:absolute xl:left-[192px] xl:top-[68px] xl:w-[1536px]"
+      />
 
       <div className="grid gap-12 py-14 md:grid-cols-[1.5fr_1fr_1fr] md:gap-8 xl:contents">
-        <div className="xl:absolute xl:left-[192px] xl:top-[136px] xl:w-[444px]">
+        <div {...reveal("up", 100)} className="xl:absolute xl:left-[192px] xl:top-[136px] xl:w-[444px]">
           <Link href="/" aria-label="Dimitrios Jim Laskaris — home" className="block w-fit xl:ml-[2px] xl:mt-[10px]">
             {/* Same logo as the header; 359×72 in the Figma footer. */}
             <Image
@@ -29,7 +33,7 @@ export default function SiteFooter({ top }: { top: number }) {
           </p>
         </div>
 
-        <div className="xl:absolute xl:left-[898px] xl:top-[143px] xl:w-[250px]">
+        <div {...reveal("up", 220)} className="xl:absolute xl:left-[898px] xl:top-[143px] xl:w-[250px]">
           <h3 className="font-sans text-[22px] font-bold leading-[32px] text-snow xl:text-[24px]">
             Quick Links
           </h3>
@@ -44,7 +48,7 @@ export default function SiteFooter({ top }: { top: number }) {
           </ul>
         </div>
 
-        <div className="xl:absolute xl:left-[1365px] xl:top-[143px] xl:w-[363px]">
+        <div {...reveal("up", 340)} className="xl:absolute xl:left-[1365px] xl:top-[143px] xl:w-[363px]">
           <h3 className="font-sans text-[22px] font-bold leading-[32px] text-snow xl:text-[24px]">
             Stay Connected
           </h3>
@@ -59,8 +63,14 @@ export default function SiteFooter({ top }: { top: number }) {
         </div>
       </div>
 
-      <div className="h-px bg-[rgba(179,217,236,0.19)] xl:absolute xl:left-[192px] xl:top-[493px] xl:w-[1536px]" />
-      <p className="pt-8 text-center font-sans text-[15px] font-medium leading-[28px] text-[#adc1d4] xl:absolute xl:inset-x-0 xl:top-[523px] xl:pt-0 xl:text-[17px]">
+      <div
+        {...reveal("line", 200)}
+        className="h-px bg-[rgba(179,217,236,0.19)] xl:absolute xl:left-[192px] xl:top-[493px] xl:w-[1536px]"
+      />
+      <p
+        {...reveal("fade", 400)}
+        className="pt-8 text-center font-sans text-[15px] font-medium leading-[28px] text-[#adc1d4] xl:absolute xl:inset-x-0 xl:top-[523px] xl:pt-0 xl:text-[17px]"
+      >
         © 2026 Dimitrios Laskaris. All Rights Reserved.
       </p>
     </footer>

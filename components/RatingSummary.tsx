@@ -55,21 +55,24 @@ export default function RatingSummary() {
             <span key={n} className="relative block size-[26px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img alt="" src="/assets/star-outline.svg" width={26} height={26} />
-              {fill > 0 && (
-                <span
-                  className="absolute inset-y-0 left-0 overflow-hidden"
-                  style={{ width: `${fill * 100}%` }}
-                  aria-hidden
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img alt="" src="/assets/star-filled.svg" width={26} height={26} className="max-w-none" />
-                </span>
-              )}
+              {/* Always rendered so the fill animates from empty once the rating loads, one star after another. */}
+              <span
+                className="absolute inset-y-0 left-0 overflow-hidden transition-[width] duration-700 ease-out"
+                style={{ width: `${fill * 100}%`, transitionDelay: `${(n - 1) * 90}ms` }}
+                aria-hidden
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img alt="" src="/assets/star-filled.svg" width={26} height={26} className="max-w-none" />
+              </span>
             </span>
           );
         })}
       </div>
-      <p className="font-sans text-[17px] font-medium leading-[30px] tracking-[0.03px] text-[#c3d9e9] xl:ml-[16px] xl:text-[19px]">
+      <p
+        className={`font-sans text-[17px] font-medium leading-[30px] tracking-[0.03px] text-[#c3d9e9] transition-opacity duration-500 xl:ml-[16px] xl:text-[19px] ${
+          summary ? "opacity-100" : "opacity-0"
+        }`}
+      >
         {label}
       </p>
     </>

@@ -8,6 +8,7 @@ import Landscape, {
   type Fade,
   type Scene,
 } from "@/components/Landscape";
+import { reveal } from "@/components/motion";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {
@@ -167,7 +168,10 @@ const values = [
 /** Walnut-framed author photograph resting on the limestone parapet. */
 function FramedPhotograph() {
   return (
-    <div className="relative mx-auto aspect-[608/458] w-full max-w-[608px] drop-shadow-[0_24px_40px_rgba(0,0,0,0.5)] xl:absolute xl:left-[1100px] xl:top-[356px] xl:mx-0 xl:aspect-auto xl:h-[458px] xl:w-[608px] xl:max-w-none xl:filter-none">
+    <div
+      {...reveal("right", 150)}
+      className="relative mx-auto aspect-[608/458] w-full max-w-[608px] drop-shadow-[0_24px_40px_rgba(0,0,0,0.5)] xl:absolute xl:left-[1100px] xl:top-[356px] xl:mx-0 xl:aspect-auto xl:h-[458px] xl:w-[608px] xl:max-w-none xl:filter-none"
+    >
       <Shade
         src="/assets/about-frame-cast.svg"
         className="left-[-78px] top-[429px] h-[50px] w-[695px]"
@@ -219,7 +223,7 @@ function FramedPhotograph() {
           height={518}
           quality={90}
           sizes="(min-width: 1280px) 52vw, 100vw"
-          className="absolute left-[-24.18%] top-0 h-full w-[176.46%] max-w-none"
+          className="kenburns absolute left-[-24.18%] top-0 h-full w-[176.46%] max-w-none [transform-origin:42%_50%]"
         />
         <div className="absolute inset-0 shadow-[inset_1px_2px_5px_0px_rgba(37,28,14,0.42)]" />
       </div>
@@ -283,7 +287,10 @@ export default function About() {
               leading={100}
               className="xl:absolute xl:left-[192px] xl:top-[280px] xl:w-[916px]"
             />
-            <p className="body-copy max-w-[560px] xl:absolute xl:left-[192px] xl:top-[518px] xl:w-[795px] xl:max-w-none xl:text-[25px] xl:leading-[39px]">
+            <p
+              {...reveal("up", 350)}
+              className="body-copy max-w-[560px] xl:absolute xl:left-[192px] xl:top-[518px] xl:w-[795px] xl:max-w-none xl:text-[25px] xl:leading-[39px]"
+            >
               Meet Dimitrios Laskaris, a reflective writer whose words
               <Br />
               are shaped by a lifetime of observation, personal
@@ -294,6 +301,7 @@ export default function About() {
             </p>
             <PrimaryButton
               href="/the-book"
+              delay={480}
               className="mt-2 xl:absolute xl:left-[192px] xl:top-[719px] xl:mt-0 xl:w-[253px] xl:px-[24px]"
             >
               DISCOVER HIS BOOK
@@ -324,17 +332,26 @@ export default function About() {
             leading={91}
             className="xl:absolute xl:left-[1000px] xl:top-[178px] xl:w-[733px]"
           />
-          <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[395px] xl:w-[707px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 300)}
+            className="body-copy xl:absolute xl:left-[1000px] xl:top-[395px] xl:w-[707px] xl:text-[22px] xl:leading-[35px]"
+          >
             Born in Greece, Dimitrios Laskaris has lived through years of exile,
             labor, and solitude, experiences that have shaped his understanding
             of people and the world around him.
           </p>
-          <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[519px] xl:w-[707px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 380)}
+            className="body-copy xl:absolute xl:left-[1000px] xl:top-[519px] xl:w-[707px] xl:text-[22px] xl:leading-[35px]"
+          >
             A lifetime of observation and hard work has influenced his
             reflections on human behavior, fairness, friendship, and the quiet
             strength found in kindness.
           </p>
-          <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[643px] xl:w-[707px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 460)}
+            className="body-copy xl:absolute xl:left-[1000px] xl:top-[643px] xl:w-[707px] xl:text-[22px] xl:leading-[35px]"
+          >
             His writing draws upon these experiences, encouraging readers
             <Br />
             to look more thoughtfully at their own lives and their
@@ -363,16 +380,25 @@ export default function About() {
             leading={86}
             className="xl:absolute xl:left-[192px] xl:top-[186px] xl:w-[820px]"
           />
-          <p className="body-copy xl:absolute xl:left-[192px] xl:top-[395px] xl:w-[684px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 300)}
+            className="body-copy xl:absolute xl:left-[192px] xl:top-[395px] xl:w-[684px] xl:text-[22px] xl:leading-[35px]"
+          >
             Dimitrios’s writing is guided by empathy, clear thinking, and a deep
             concern for truth and fairness.
           </p>
-          <p className="body-copy xl:absolute xl:left-[192px] xl:top-[484px] xl:w-[684px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 380)}
+            className="body-copy xl:absolute xl:left-[192px] xl:top-[484px] xl:w-[684px] xl:text-[22px] xl:leading-[35px]"
+          >
             Drawing on lessons from history, faith, and everyday life, he shares
             reflections that encourage readers to pause, question familiar
             perspectives, and consider how their actions affect others.
           </p>
-          <p className="body-copy xl:absolute xl:left-[192px] xl:top-[608px] xl:w-[684px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 460)}
+            className="body-copy xl:absolute xl:left-[192px] xl:top-[608px] xl:w-[684px] xl:text-[22px] xl:leading-[35px]"
+          >
             Through essays, short reflections, and poetry, his work explores the
             importance of thoughtful understanding and the enduring value of
             kindness.
@@ -395,10 +421,11 @@ export default function About() {
             className="xl:absolute xl:inset-x-0 xl:top-[144px] xl:text-center"
           />
           <ul className="mt-8 grid w-full max-w-[760px] grid-cols-1 gap-10 sm:grid-cols-2 xl:absolute xl:left-[192px] xl:top-[398px] xl:mt-0 xl:flex xl:w-auto xl:max-w-none xl:gap-0">
-            {values.map((value) => (
+            {values.map((value, i) => (
               <li
                 key={value.title}
-                className="relative flex flex-col items-center xl:block xl:h-[340px] xl:w-[384px]"
+                {...reveal("up", 250 + i * 120)}
+                className="group relative flex flex-col items-center xl:block xl:h-[340px] xl:w-[384px]"
               >
                 <ThemeIcon icon={value.icon} />
                 <h3 className="mt-4 font-sans text-[24px] font-bold leading-[32px] text-snow xl:absolute xl:inset-x-0 xl:top-[175px] xl:mt-0 xl:text-[29px] xl:leading-[40px]">
@@ -468,18 +495,25 @@ export default function About() {
               leading={98}
               className="xl:absolute xl:left-[1000px] xl:top-[167px] xl:w-[738px]"
             />
-            <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[401px] xl:w-[695px] xl:text-[22px] xl:leading-[35px]">
+            <p
+              {...reveal("up", 300)}
+              className="body-copy xl:absolute xl:left-[1000px] xl:top-[401px] xl:w-[695px] xl:text-[22px] xl:leading-[35px]"
+            >
               A thoughtful collection of essays, reflections, and poetry
               exploring human connection, friendship, injustice, perseverance,
               and the importance of kindness in modern life.
             </p>
-            <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[525px] xl:w-[695px] xl:text-[22px] xl:leading-[35px]">
+            <p
+              {...reveal("up", 380)}
+              className="body-copy xl:absolute xl:left-[1000px] xl:top-[525px] xl:w-[695px] xl:text-[22px] xl:leading-[35px]"
+            >
               Discover a perspective shaped by lived experience and a genuine
               concern for others.
             </p>
             <PrimaryButton
               href="/the-book"
               arrow="arrow-dark-2.svg"
+              delay={480}
               className="mt-2 xl:absolute xl:left-[1000px] xl:top-[637px] xl:mt-0 xl:w-[253px] xl:px-[27px]"
             >
               EXPLORE THE BOOK

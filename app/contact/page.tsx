@@ -6,6 +6,7 @@ import Landscape, {
   SharedHorizon,
   type Scene,
 } from "@/components/Landscape";
+import { reveal } from "@/components/motion";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { Eyebrow, Heading, Shade } from "@/components/ui";
@@ -109,7 +110,10 @@ export default function Contact() {
             leading={116}
             className="xl:absolute xl:left-[192px] xl:top-[289px] xl:whitespace-nowrap"
           />
-          <p className="body-copy max-w-[560px] xl:absolute xl:left-[192px] xl:top-[560px] xl:w-[670px] xl:max-w-none xl:text-[25px] xl:leading-[39px]">
+          <p
+            {...reveal("up", 350)}
+            className="body-copy max-w-[560px] xl:absolute xl:left-[192px] xl:top-[560px] xl:w-[670px] xl:max-w-none xl:text-[25px] xl:leading-[39px]"
+          >
             Have a question about the book, a thought to share, or simply
             something you’d like to say? Get in touch and continue the
             conversation.
@@ -135,7 +139,10 @@ export default function Contact() {
             leading={91}
             className="xl:absolute xl:inset-x-0 xl:top-[53px] xl:text-center"
           />
-          <p className="body-copy xl:absolute xl:inset-x-0 xl:top-[158px] xl:text-[23px] xl:leading-[36px]">
+          <p
+            {...reveal("up", 250)}
+            className="body-copy xl:absolute xl:inset-x-0 xl:top-[158px] xl:text-[23px] xl:leading-[36px]"
+          >
             Share your questions, thoughts, or reflections using the form below.
           </p>
           <ContactForm />

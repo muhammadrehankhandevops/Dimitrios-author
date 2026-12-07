@@ -6,6 +6,7 @@ import Landscape, {
   SharedHorizon,
   type Scene,
 } from "@/components/Landscape";
+import { reveal } from "@/components/motion";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {
@@ -199,7 +200,7 @@ function SmallIcon({ icon }: { icon: string }) {
       <Shade
         always
         src="/assets/ambient-light-sm.svg"
-        className="left-0 top-0 size-[66px]"
+        className="anim-glow left-0 top-0 size-[66px]"
         inset="-18.97%"
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -246,18 +247,25 @@ export default function TheBook() {
               leading={116}
               className="xl:absolute xl:left-[192px] xl:top-[246px] xl:w-[905px]"
             />
-            <p className="max-w-[560px] font-serif text-[22px] italic leading-[32px] text-snow sm:text-[26px] sm:leading-[38px] xl:absolute xl:left-[192px] xl:top-[510px] xl:w-[776px] xl:max-w-none xl:text-[30px] xl:leading-[43px]">
+            <p
+              {...reveal("up", 300)}
+              className="max-w-[560px] font-serif text-[22px] italic leading-[32px] text-snow sm:text-[26px] sm:leading-[38px] xl:absolute xl:left-[192px] xl:top-[510px] xl:w-[776px] xl:max-w-none xl:text-[30px] xl:leading-[43px]"
+            >
               Looking for the place where humans make
               <Br />
               humans’ best friend, not dogs.
             </p>
-            <p className="body-copy max-w-[560px] xl:absolute xl:left-[192px] xl:top-[632px] xl:w-[790px] xl:max-w-none xl:text-[23px] xl:leading-[36px]">
+            <p
+              {...reveal("up", 380)}
+              className="body-copy max-w-[560px] xl:absolute xl:left-[192px] xl:top-[632px] xl:w-[790px] xl:max-w-none xl:text-[23px] xl:leading-[36px]"
+            >
               A thoughtful collection of essays, reflections, and poetry
               <Br />
               exploring life, friendship, kindness, and the human experience.
             </p>
             <PrimaryButton
               href="#inside"
+              delay={480}
               className="mt-2 xl:absolute xl:left-[192px] xl:top-[754px] xl:mt-0 xl:w-[306px] xl:px-[28px]"
             >
               DISCOVER WHAT’S INSIDE
@@ -305,18 +313,27 @@ export default function TheBook() {
             leading={91}
             className="xl:absolute xl:left-[1000px] xl:top-[201px] xl:w-[736px]"
           />
-          <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[418px] xl:w-[709px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 300)}
+            className="body-copy xl:absolute xl:left-[1000px] xl:top-[418px] xl:w-[709px] xl:text-[22px] xl:leading-[35px]"
+          >
             Have You Read Dimitrios Lately? brings together thoughtful essays,
             short reflections, and poetry shaped by a lifetime of observation
             and personal experience.
           </p>
-          <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[545px] xl:w-[709px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 380)}
+            className="body-copy xl:absolute xl:left-[1000px] xl:top-[545px] xl:w-[709px] xl:text-[22px] xl:leading-[35px]"
+          >
             Exploring friendship, injustice, perseverance, and the quiet
             strength of kindness, the book invites readers to pause and reflect
             on their relationships, values, and understanding of the world
             around them.
           </p>
-          <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[672px] xl:w-[709px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 460)}
+            className="body-copy xl:absolute xl:left-[1000px] xl:top-[672px] xl:w-[709px] xl:text-[22px] xl:leading-[35px]"
+          >
             Through a deeply human perspective, Dimitrios encourages thoughtful
             consideration of how we treat others and what it means to live with
             sincerity and compassion.
@@ -341,7 +358,10 @@ export default function TheBook() {
             leading={90}
             className="xl:absolute xl:left-[192px] xl:top-[167px] xl:w-[816px]"
           />
-          <p className="body-copy xl:absolute xl:left-[192px] xl:top-[381px] xl:w-[690px] xl:text-[22px] xl:leading-[35px]">
+          <p
+            {...reveal("up", 300)}
+            className="body-copy xl:absolute xl:left-[192px] xl:top-[381px] xl:w-[690px] xl:text-[22px] xl:leading-[35px]"
+          >
             Through essays, personal reflections, and poetry, Dimitrios explores
             the questions, experiences, and relationships that shape our
             understanding of life.
@@ -350,6 +370,7 @@ export default function TheBook() {
             {chapters.map((chapter, i) => (
               <li
                 key={chapter.number}
+                {...reveal("up", 380 + i * 110)}
                 className="relative flex gap-4 border-b border-[rgba(169,212,243,0.23)] py-5 last:border-b-0 xl:block xl:h-[142px] xl:border-0 xl:py-0"
               >
                 <span className="display display-blue w-[44px] shrink-0 text-[30px] leading-[36px] xl:absolute xl:left-0 xl:top-0 xl:w-[60px] xl:text-[38px] xl:leading-[44px]">
@@ -387,10 +408,11 @@ export default function TheBook() {
             className="xl:absolute xl:left-[955px] xl:top-[168px] xl:w-[780px]"
           />
           <ul className="mt-6 grid w-full gap-10 sm:grid-cols-2 xl:contents">
-            {themes.map((theme) => (
+            {themes.map((theme, i) => (
               <li
                 key={theme.title}
-                className={`relative xl:absolute xl:h-[230px] xl:w-[366px] ${theme.position}`}
+                {...reveal("up", 250 + i * 110)}
+                className={`group relative xl:absolute xl:h-[230px] xl:w-[366px] ${theme.position}`}
               >
                 <SmallIcon icon={theme.icon} />
                 <h3 className="mt-4 font-sans text-[23px] font-bold leading-[32px] text-snow xl:absolute xl:left-[84px] xl:top-[15px] xl:mt-0 xl:w-[282px] xl:text-[27px] xl:leading-[36px]">
@@ -412,7 +434,10 @@ export default function TheBook() {
           <Eyebrow lines className="xl:absolute xl:inset-x-0 xl:top-[125px]">
             BEYOND THE FINAL PAGE
           </Eyebrow>
-          <blockquote className="max-w-[640px] font-serif text-[28px] italic leading-[42px] text-snow sm:text-[34px] sm:leading-[50px] xl:absolute xl:inset-x-0 xl:top-[200px] xl:max-w-none xl:text-center xl:text-[50px] xl:leading-[73px]">
+          <blockquote
+            {...reveal("blur", 150)}
+            className="max-w-[640px] font-serif text-[28px] italic leading-[42px] text-snow sm:text-[34px] sm:leading-[50px] xl:absolute xl:inset-x-0 xl:top-[200px] xl:max-w-none xl:text-center xl:text-[50px] xl:leading-[73px]"
+          >
             The way we think, the way we live, and the way
             <Br />
             we treat others all shape the world we share.

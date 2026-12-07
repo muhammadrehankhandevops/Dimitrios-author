@@ -10,6 +10,7 @@ import Landscape, {
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { BookOverlays, OverlayButton } from "@/components/book-overlays";
+import { reveal } from "@/components/motion";
 import RatingSummary from "@/components/RatingSummary";
 import { book } from "@/lib/book";
 import {
@@ -133,7 +134,10 @@ export default function Home() {
               leading={116}
               className="xl:absolute xl:left-[192px] xl:top-[285px] xl:w-[905px]"
             />
-            <p className="body-copy max-w-[560px] xl:absolute xl:left-[192px] xl:top-[546px] xl:w-[678px] xl:max-w-none xl:text-[25px] xl:leading-[39px]">
+            <p
+              {...reveal("up", 350)}
+              className="body-copy max-w-[560px] xl:absolute xl:left-[192px] xl:top-[546px] xl:w-[678px] xl:max-w-none xl:text-[25px] xl:leading-[39px]"
+            >
               A thoughtful exploration of human connection,
               <Br />
               kindness, and the experiences that shape
@@ -142,11 +146,13 @@ export default function Home() {
             <div className="mt-2 flex flex-wrap gap-3 xl:contents">
               <PrimaryButton
                 href="/the-book"
+                delay={480}
                 className="xl:absolute xl:left-[192px] xl:top-[698px] xl:w-[253px] xl:px-[27px]"
               >
                 EXPLORE THE BOOK
               </PrimaryButton>
               <Link
+                {...reveal("up", 560)}
                 href="/about"
                 className="btn btn-outline bg-[rgba(3,26,50,0.78)] xl:absolute xl:left-[467px] xl:top-[698px] xl:w-[238px] xl:justify-center xl:px-0"
               >
@@ -201,7 +207,10 @@ export default function Home() {
             leading={91}
             className="xl:absolute xl:left-[999px] xl:top-[292px] xl:w-[790px]"
           />
-          <p className="body-copy max-w-[560px] xl:absolute xl:left-[999px] xl:top-[510px] xl:w-[685px] xl:max-w-none xl:text-[24px] xl:leading-[39px]">
+          <p
+            {...reveal("up", 300)}
+            className="body-copy max-w-[560px] xl:absolute xl:left-[999px] xl:top-[510px] xl:w-[685px] xl:max-w-none xl:text-[24px] xl:leading-[39px]"
+          >
             A collection of thoughtful essays and reflections that look closely
             at friendship, kindness, perseverance, and the everyday moments that
             reveal what it means to be human.
@@ -229,10 +238,11 @@ export default function Home() {
             className="xl:absolute xl:inset-x-0 xl:top-[149px] xl:text-center"
           />
           <ul className="mt-8 grid w-full max-w-[760px] grid-cols-1 gap-10 sm:grid-cols-2 xl:absolute xl:left-[192px] xl:top-[412px] xl:mt-0 xl:flex xl:w-auto xl:max-w-none xl:gap-0">
-            {themes.map((theme) => (
+            {themes.map((theme, i) => (
               <li
                 key={theme.title}
-                className="relative flex flex-col items-center xl:block xl:h-[268px] xl:w-[384px]"
+                {...reveal("up", 250 + i * 120)}
+                className="group relative flex flex-col items-center xl:block xl:h-[268px] xl:w-[384px]"
               >
                 <ThemeIcon icon={theme.icon} />
                 <h3 className="mt-3 font-sans text-[24px] font-bold leading-[32px] text-snow xl:absolute xl:inset-x-0 xl:top-[151px] xl:mt-0 xl:text-[29px] xl:leading-[40px]">
@@ -258,7 +268,10 @@ export default function Home() {
           inset="-15.52% -11.03%"
         />
         <div className="relative grid gap-10 px-6 py-20 sm:px-10 md:grid-cols-2 md:items-center md:gap-14 md:px-16 xl:contents">
-          <div className="relative aspect-[713/478] w-full overflow-hidden rounded-[18px] border border-[rgba(213,236,253,0.21)] shadow-[0px_15px_46px_0px_rgba(0,8,19,0.38)] xl:absolute xl:left-[192px] xl:top-[257px] xl:aspect-auto xl:h-[478px] xl:w-[713px]">
+          <div
+            {...reveal("left", 100)}
+            className="relative aspect-[713/478] w-full overflow-hidden rounded-[18px] border border-[rgba(213,236,253,0.21)] shadow-[0px_15px_46px_0px_rgba(0,8,19,0.38)] xl:absolute xl:left-[192px] xl:top-[257px] xl:aspect-auto xl:h-[478px] xl:w-[713px]"
+          >
             <Image
               src="/assets/author.png"
               alt="Dimitrios Laskaris in Greece"
@@ -266,7 +279,7 @@ export default function Home() {
               height={518}
               quality={90}
               sizes="(min-width: 1280px) 62vw, 100vw"
-              className="absolute left-[-21.46%] top-0 h-full w-[163.85%] max-w-none"
+              className="kenburns absolute left-[-21.46%] top-0 h-full w-[163.85%] max-w-none [transform-origin:43.6%_50%]"
             />
           </div>
           <div className="flex flex-col items-start gap-5 xl:contents">
@@ -280,11 +293,17 @@ export default function Home() {
               leading={92}
               className="xl:absolute xl:left-[1000px] xl:top-[216px] xl:w-[700px]"
             />
-            <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[435px] xl:w-[705px] xl:text-[22px] xl:leading-[35px]">
+            <p
+              {...reveal("up", 300)}
+              className="body-copy xl:absolute xl:left-[1000px] xl:top-[435px] xl:w-[705px] xl:text-[22px] xl:leading-[35px]"
+            >
               Dimitrios Laskaris is a reflective writer whose work is shaped by a
               lifetime of observation, hard work, and personal experience.
             </p>
-            <p className="body-copy xl:absolute xl:left-[1000px] xl:top-[525px] xl:w-[705px] xl:text-[22px] xl:leading-[35px]">
+            <p
+              {...reveal("up", 380)}
+              className="body-copy xl:absolute xl:left-[1000px] xl:top-[525px] xl:w-[705px] xl:text-[22px] xl:leading-[35px]"
+            >
               Born in Greece, his journey through life has influenced his
               understanding of people and the world around him. Guided by
               empathy, clear thinking, and a deep concern for truth, fairness,
@@ -292,6 +311,7 @@ export default function Home() {
               rediscover what truly matters.
             </p>
             <Link
+              {...reveal("up", 480)}
               href="/about"
               className="btn btn-outline mt-2 bg-[rgba(2,22,42,0.29)] xl:absolute xl:left-[1000px] xl:top-[737px] xl:mt-0 xl:w-[192px] xl:justify-between xl:px-[28px]"
             >
@@ -318,7 +338,10 @@ export default function Home() {
           >
             A MOMENT OF REFLECTION
           </Eyebrow>
-          <blockquote className="max-w-[640px] font-serif text-[28px] italic leading-[42px] text-snow sm:text-[34px] sm:leading-[50px] xl:absolute xl:left-[917px] xl:top-[302px] xl:w-[846px] xl:max-w-none xl:text-[50px] xl:leading-[73px]">
+          <blockquote
+            {...reveal("blur", 150)}
+            className="max-w-[640px] font-serif text-[28px] italic leading-[42px] text-snow sm:text-[34px] sm:leading-[50px] xl:absolute xl:left-[917px] xl:top-[302px] xl:w-[846px] xl:max-w-none xl:text-[50px] xl:leading-[73px]"
+          >
             Kindness, when practiced with
             <Br />
             sincerity, is one of life’s
@@ -373,10 +396,16 @@ export default function Home() {
                 leading={91}
                 className="xl:absolute xl:left-[969px] xl:top-[209px] xl:w-[649px]"
               />
-              <p className="font-sans text-[18px] font-medium leading-[28px] tracking-[0.03px] text-mist xl:absolute xl:left-[969px] xl:top-[388px] xl:text-[25px] xl:leading-[36px]">
+              <p
+                {...reveal("up", 250)}
+                className="font-sans text-[18px] font-medium leading-[28px] tracking-[0.03px] text-mist xl:absolute xl:left-[969px] xl:top-[388px] xl:text-[25px] xl:leading-[36px]"
+              >
                 By Dimitrios Laskaris
               </p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 xl:absolute xl:left-[969px] xl:top-[452px] xl:h-[36px] xl:flex-nowrap xl:gap-0">
+              <div
+                {...reveal("up", 330)}
+                className="flex flex-wrap items-center gap-x-4 gap-y-2 xl:absolute xl:left-[969px] xl:top-[452px] xl:h-[36px] xl:flex-nowrap xl:gap-0"
+              >
                 <RatingSummary />
                 <span
                   className="hidden h-[20px] w-px bg-[rgba(190,218,242,0.35)] xl:ml-[17px] xl:block"
@@ -389,12 +418,18 @@ export default function Home() {
                   View All Reviews
                 </OverlayButton>
               </div>
-              <p className="body-copy xl:absolute xl:left-[971px] xl:top-[501px] xl:w-[859px] xl:text-[23px] xl:leading-[36px]">
+              <p
+                {...reveal("up", 400)}
+                className="body-copy xl:absolute xl:left-[971px] xl:top-[501px] xl:w-[859px] xl:text-[23px] xl:leading-[36px]"
+              >
                 A thoughtful collection of essays, reflections, and poetry
                 exploring life, friendship, kindness, perseverance, and the
                 connections that make us human.
               </p>
-              <div className="mt-2 grid w-full gap-3 sm:grid-cols-2 xl:absolute xl:left-[972px] xl:top-[605px] xl:mt-0 xl:block xl:h-[152px] xl:w-[526px]">
+              <div
+                {...reveal("up", 480)}
+                className="mt-2 grid w-full gap-3 sm:grid-cols-2 xl:absolute xl:left-[972px] xl:top-[605px] xl:mt-0 xl:block xl:h-[152px] xl:w-[526px]"
+              >
                 <a
                   href={book.readUrl}
                   download

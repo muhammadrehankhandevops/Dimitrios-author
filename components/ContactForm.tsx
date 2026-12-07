@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Field } from "@/components/FormField";
+import { reveal } from "@/components/motion";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -32,6 +33,7 @@ export default function ContactForm() {
 
   return (
     <form
+      {...reveal("fade", 300)}
       onSubmit={onSubmit}
       noValidate
       className="relative mx-auto mt-6 w-full max-w-[1140px] rounded-[22px] text-left border border-[rgba(190,218,242,0.24)] bg-[rgba(4,24,44,0.84)] p-6 drop-shadow-[0px_12px_20px_rgba(0,6,17,0.22)] sm:p-10 xl:absolute xl:left-[390px] xl:top-[224px] xl:h-[794px] xl:w-[1140px] xl:max-w-none xl:p-0"
@@ -53,6 +55,7 @@ export default function ContactForm() {
           autoComplete="given-name"
           required
           desktop="xl:absolute xl:left-[55px] xl:top-[43px] xl:w-[498px]"
+          reveal={400}
         />
         <Field
           label="Last Name"
@@ -60,6 +63,7 @@ export default function ContactForm() {
           placeholder="Enter your last name"
           autoComplete="family-name"
           desktop="xl:absolute xl:left-[585px] xl:top-[43px] xl:w-[498px]"
+          reveal={480}
         />
         <div className="md:col-span-2 xl:contents">
           <Field
@@ -70,6 +74,7 @@ export default function ContactForm() {
             autoComplete="email"
             required
             desktop="xl:absolute xl:left-[55px] xl:top-[171px] xl:w-[1028px]"
+            reveal={560}
           />
         </div>
         <div className="md:col-span-2 xl:contents">
@@ -78,6 +83,7 @@ export default function ContactForm() {
             name="subject"
             placeholder="What would you like to discuss?"
             desktop="xl:absolute xl:left-[55px] xl:top-[299px] xl:w-[1028px]"
+            reveal={640}
           />
         </div>
         <div className="md:col-span-2 xl:contents">
@@ -88,10 +94,12 @@ export default function ContactForm() {
             textarea
             required
             desktop="xl:absolute xl:left-[55px] xl:top-[427px] xl:w-[1028px]"
+            reveal={720}
           />
         </div>
         <div className="flex flex-col items-center gap-4 pt-2 md:col-span-2 xl:contents">
           <button
+            {...reveal("up", 800)}
             type="submit"
             disabled={status === "sending"}
             className="btn btn-primary disabled:opacity-60 xl:absolute xl:left-[453px] xl:top-[685px] xl:w-[232px] xl:px-[33px]"

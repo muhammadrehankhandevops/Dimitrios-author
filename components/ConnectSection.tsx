@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Backdrop } from "./Landscape";
+import { reveal } from "./motion";
 import { Br, Eyebrow, Heading, PrimaryButton, Shade } from "./ui";
 
 /** "Let’s connect" call-to-action used at the bottom of every page. */
@@ -35,7 +36,10 @@ export default function ConnectSection({
           leading={91}
           className="xl:absolute xl:inset-x-0 xl:top-[111px] xl:text-center"
         />
-        <p className="body-copy xl:absolute xl:inset-x-0 xl:top-[326px] xl:text-[23px] xl:leading-[36px]">
+        <p
+          {...reveal("up", 300)}
+          className="body-copy xl:absolute xl:inset-x-0 xl:top-[326px] xl:text-[23px] xl:leading-[36px]"
+        >
           Have a thought about the book, a question for the author,
           <Br />
           or something you’d like to share?

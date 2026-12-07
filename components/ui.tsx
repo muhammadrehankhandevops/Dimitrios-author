@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { reveal } from "./motion";
 
 export type ShadeProps = { src: string; className: string; inset: string };
 
@@ -38,27 +39,41 @@ export function Br() {
   );
 }
 
-/** Small-caps section label, optionally flanked by hairlines. */
+/** Small-caps section label, optionally flanked by hairlines. Fades in on scroll. */
 export function Eyebrow({
   children,
   lines = false,
   className = "",
+  delay = 0,
 }: {
   children: ReactNode;
   lines?: boolean;
   className?: string;
+  /** Reveal delay in ms. */
+  delay?: number;
 }) {
-  if (!lines) return <p className={`eyebrow ${className}`}>{children}</p>;
+  const attrs = reveal("up", delay);
+  if (!lines) {
+    return (
+      <p {...attrs} className={`eyebrow ${className}`}>
+        {children}
+      </p>
+    );
+  }
   return (
-    <div className={`flex items-center justify-center gap-4 xl:gap-[31px] ${className}`}>
-      <span className="h-px w-8 shrink-0 bg-[rgba(141,198,228,0.42)] xl:w-[78px]" />
+    <div {...attrs} className={`flex items-center justify-center gap-4 xl:gap-[31px] ${className}`}>
+      <span className="eyebrow-line h-px w-8 shrink-0 origin-right bg-[rgba(141,198,228,0.42)] xl:w-[78px]" />
       <p className="eyebrow text-center">{children}</p>
-      <span className="h-px w-8 shrink-0 bg-[rgba(141,198,228,0.42)] xl:w-[78px]" />
+      <span className="eyebrow-line h-px w-8 shrink-0 origin-left bg-[rgba(141,198,228,0.42)] xl:w-[78px]" />
     </div>
   );
 }
 
-/** Bebas Neue heading: white part + blue part, stacked (default) or inline. */
+/**
+ * Bebas Neue heading: white part + blue part, stacked (default) or inline.
+ * Stacked headings reveal line by line on scroll; pass `reveal={false}` to
+ * opt out (e.g. inside dialogs that animate as a whole).
+ */
 export function Heading({
   as: Tag = "h2",
   white,
@@ -67,6 +82,8 @@ export function Heading({
   leading,
   inline = false,
   className = "",
+  reveal: animate = true,
+  delay = 100,
 }: {
   as?: "h1" | "h2";
   white: string;
@@ -77,11 +94,19 @@ export function Heading({
   leading: number;
   inline?: boolean;
   className?: string;
+  reveal?: boolean;
+  /** Reveal delay in ms. */
+  delay?: number;
 }) {
-  const style = { "--size": `${size}px`, "--lead": `${leading}px` } as CSSProperties;
+  const attrs = reveal(animate && (inline ? "up" : "lines"), delay);
+  const style = {
+    ...attrs.style,
+    "--size": `${size}px`,
+    "--lead": `${leading}px`,
+  } as CSSProperties;
   const part = inline ? "" : "block";
   return (
-    <Tag className={`display-heading ${className}`} style={style}>
+    <Tag {...attrs} className={`display-heading ${className}`} style={style}>
       <span className={`display display-white ${part}`}>{white}</span>
       {inline ? " " : null}
       <span className={`display display-blue ${part}`}>{blue}</span>
@@ -94,14 +119,17 @@ export function PrimaryButton({
   children,
   className = "",
   arrow = "arrow-dark.svg",
+  delay = 450,
 }: {
   href: string;
   children: ReactNode;
   className?: string;
   arrow?: string;
+  /** Reveal delay in ms. */
+  delay?: number;
 }) {
   return (
-    <Link href={href} className={`btn btn-primary ${className}`}>
+    <Link {...reveal("up", delay)} href={href} className={`btn btn-primary ${className}`}>
       <span>{children}</span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img alt="" src={`/assets/${arrow}`} width={22} height={22} />
@@ -109,14 +137,14 @@ export function PrimaryButton({
   );
 }
 
-/** Glowing circular icon used by the theme / value cards. */
+/** Glowing circular icon used by the theme / value cards. Lifts when its `group` card is hovered. */
 export function ThemeIcon({ icon }: { icon: string }) {
   return (
-    <div className="relative h-[122px] w-[116px] xl:absolute xl:left-[134px] xl:top-0">
+    <div className="relative h-[122px] w-[116px] transition-transform duration-500 ease-out group-hover:-translate-y-[6px] xl:absolute xl:left-[134px] xl:top-0">
       <Shade
         always
         src="/assets/ambient-light.svg"
-        className="left-0 top-[3px] size-[116px]"
+        className="anim-glow left-0 top-[3px] size-[116px]"
         inset="-18.97%"
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -135,7 +163,10 @@ export function ThemeIcon({ icon }: { icon: string }) {
   );
 }
 
-/** Hardcover book render with its glow and shadows. */
+/**
+ * Hardcover book render with its glow and shadows. Scales in on scroll, then
+ * the book floats gently above its shadow and tilts towards the cursor.
+ */
 export function BookCover({
   cover,
   base,
@@ -145,6 +176,7 @@ export function BookCover({
   desktop,
   className = "",
   preload = false,
+  delay = 200,
 }: {
   cover: { src: string; alt: string };
   /** Optional layer beneath the cover artwork (cloth spine, page edges). */
@@ -156,12 +188,17 @@ export function BookCover({
   desktop: string;
   className?: string;
   preload?: boolean;
+  /** Reveal delay in ms. */
+  delay?: number;
 }) {
+  const bookClass =
+    "anim-float object-cover transition-transform duration-700 ease-out group-hover:[transform:perspective(1400px)_rotateY(-7deg)_scale(1.02)]";
   return (
     <div
-      className={`relative aspect-[554/758] w-[min(68vw,300px)] drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] xl:absolute xl:aspect-auto xl:filter-none ${className} ${desktop}`}
+      {...reveal("scale", delay)}
+      className={`group relative aspect-[554/758] w-[min(68vw,300px)] drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] xl:absolute xl:aspect-auto xl:filter-none ${className} ${desktop}`}
     >
-      <Shade {...glow} />
+      <Shade {...glow} className={`anim-glow ${glow.className}`} />
       <Shade {...cast} />
       <Shade {...contact} />
       {base && (
@@ -171,7 +208,7 @@ export function BookCover({
           fill
           sizes="(min-width: 1280px) 30vw, 300px"
           preload={preload}
-          className="object-cover"
+          className={bookClass}
         />
       )}
       <Image
@@ -180,7 +217,7 @@ export function BookCover({
         fill
         sizes="(min-width: 1280px) 30vw, 300px"
         preload={preload}
-        className="object-cover"
+        className={bookClass}
       />
     </div>
   );
